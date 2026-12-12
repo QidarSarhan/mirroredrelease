@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirroredRelease — Compare staged release snapshots</title>
+<meta name="description" content="Compare staged release directories or a staged directory and a supplied manifest by path, size, SHA-256 digest and POSIX permission bits.">
+
+
+
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPk1pcnJvcmVkUmVsZWFzZTwvdGl0bGU+PHN0eWxlPnN2Z3stLXBhcGVyOiNFRkY4RUQ7LS1pbms6IzExMkYyQTstLXByaW1hcnk6IzA3NTY0QzstLWFjY2VudDojOEIzQzIwOy0tc3VjY2VzczojMjE2NDNDOy0tZXJyb3I6IzkzMjkzMjstLWxpbmU6IzRDNkI1Q308L3N0eWxlPjxwYXRoIGZpbGw9InZhcigtLXByaW1hcnkpIiBkPSJNMiA1aDEydjRINnY1aDd2NEg2djVoOHY0SDJ6bTI4IDBIMTh2NGg4djVoLTR2NGg0djVoLTh2NGgxMnoiLz48cGF0aCBmaWxsPSJ2YXIoLS1hY2NlbnQpIiBkPSJNMTcgMTRoM3Y0aC0zeiIvPjwvc3ZnPgo=" type="image/svg+xml">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>:root{color-scheme:light dark;--paper:#EFF8ED;--ink:#112F2A;--primary:#07564C;--accent:#8B3C20;--success:#21643C;--error:#932932;--line:#4C6B5C;--shadow:inset 0 -2px 0 #436356;--type-display:ui-monospace, Consolas, 'Courier New', monospace;--type-body:'Segoe UI', Arial, sans-serif;--type-arabic:Tahoma, 'Segoe UI', Arial, sans-serif;--type-data:ui-monospace, Consolas, 'Courier New', monospace;--type-displayWeight:700;--type-displayTracking:-0.065em;--type-displayNumerals:tabular-nums lining-nums;--type-dataNumerals:tabular-nums lining-nums;--surface:2px;--control:2px;--ease:cubic-bezier(.4,0,.2,1);--reveal:linear;--hero-duration:920ms;--interaction:160ms}
+@media(prefers-color-scheme:dark){:root{--paper:#112C28;--ink:#E5FAEC;--primary:#8BE5D0;--accent:#FFC083;--success:#A7E9B0;--error:#FFADAD;--line:#A0C2B2;--shadow:none}}
+
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink)} body{margin:0;font:1rem/1.55 var(--type-body);overflow-wrap:anywhere}
+a{color:var(--primary);text-underline-offset:.2em} :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap, .site-footer{width:min(100% - 2rem,72rem);margin-inline:auto}.skip{position:absolute;inset-inline-start:1rem;top:-8rem;background:var(--paper);z-index:2}.skip:focus{top:1rem}
+.mast{border-block-end:1px solid var(--line)}.mast nav,.links,.actions,.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}.mast nav{justify-content:space-between;padding-block:.75rem}.brand img{display:block;max-width:55vw;width:12rem;height:auto}
+.links a,.button,button,select,summary{min-block-size:44px}.links a,.button,button,summary{padding:.55rem .8rem}
+.button,button, input:not([type=checkbox]):not([type=radio]),select,textarea{font:inherit;border:1px solid var(--primary);border-radius:var(--control);background:var(--paper);color:var(--primary)}
+.button,button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;text-decoration:none}
+.primary,button[aria-pressed=true]{background:var(--primary);color:var(--paper)} summary{cursor:pointer;font-weight:700;color:var(--primary)}
+h1,h2,h3{font-family:var(--type-display);font-weight:var(--type-displayWeight);letter-spacing:var(--type-displayTracking);font-variant-numeric:var(--type-displayNumerals);line-height:1.13}
+h1{font-size:clamp(2.4rem,5.9vw,5.15rem);margin:.15em 0}h2{font-size:clamp(1.65rem,3vw,2.55rem);margin-block:0 .65em}
+:lang(ar) :is(h1,h2,h3),html[lang=ar] body{font-family:var(--type-arabic);letter-spacing:normal;line-height:1.5}
+code,pre,[data-value]{font-family:var(--type-data);font-variant-numeric:var(--type-dataNumerals);direction:ltr;unicode-bidi:isolate}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid var(--primary);padding:.7rem;margin-block:.5rem;text-align:start}
+.hero{padding-block:clamp(1.75rem,5vw,4rem);border-block-end:2px solid var(--primary)}.hero>*{min-width:0}
+.lead{font-size:1.15rem;max-width:55ch}.stage{margin:0;border-block:2px solid var(--line)}.stage svg text{font-family:var(--type-body)} :lang(ar) .stage svg text{font-family:var(--type-arabic);direction:ltr} .stage svg{display:block;width:100%;height:auto}.guide{fill:none;stroke:var(--line);stroke-width:2}
+.hero-replay{margin-block:.5rem}
+.content>section{margin-block:clamp(2rem,5vw,4rem);scroll-margin-block-start:1rem}
+.strategy-grid,.stages,.pair,.review-scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+article,.review-box,.board,.pair>div,.scope-key{border:1px solid var(--line);padding:1rem;border-radius:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:.5rem;border:1px solid var(--line);text-align:start;vertical-align:top}caption{text-align:start;padding:.5rem 0}
+mark{background:none;color:var(--error);text-decoration:underline;text-decoration-thickness:.15em;text-underline-offset:.13em}
+[data-difference]{outline:2px solid var(--accent);outline-offset:-3px;color:var(--accent)}
+fieldset{margin:1rem 0;padding:1rem;min-inline-size:0;border:1px solid var(--line)}
+fieldset label,.practice label{display:block;padding:.35rem 0}input,select,textarea{max-inline-size:100%;min-block-size:44px}input[type=checkbox],input[type=radio]{min-block-size:0;accent-color:var(--primary)}
+.practice{margin-block:1.2rem}.practice input{display:block;width:min(100%,30rem)}.practice pre{min-block-size:4rem}
+.site-footer{border-block-start:1px solid var(--line);font-size:.9rem;padding-block:1rem 2rem}.site-footer small{display:block}
+.sr,.mkf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#blue-ocean{--blue-ocean-ink:var(--ink);--blue-ocean-surface:var(--paper);outline:1px solid var(--line)}
+#blue-ocean .bo-card{--bo-line:var(--line);--bo-tint:var(--paper);border-radius:var(--surface);box-shadow:var(--shadow)}
+#blue-ocean .bo-primary{color:var(--primary)} #blue-ocean .bo-axis{--bo-line:var(--line)} #blue-ocean .bo-label{font-family:var(--type-body)}
+.arcade{padding-block:2rem}.arcade h1{font-size:clamp(2.3rem,6vw,4.5rem)}.clock{font-variant-numeric:tabular-nums}.board{margin-block:1rem}.board legend{font-weight:700}.board label{display:flex;align-items:center;min-height:44px;gap:.5rem}.board select{display:block;width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-replay{display:none}}
+.hero{text-align:center}.hero .lead,.hero .stage,.hero table{margin-inline:auto}.hero .stage,.hero table{max-width:48rem}.hero .actions{justify-content:center;margin-block:1rem}.hero table th,.hero table td{width:33.333%}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.pair>div+div{border-inline-start:2px dashed var(--line)}.strategy-grid article{border-block-end:3px solid var(--primary)}
+.stage.playing .left{animation:left .56s var(--ease) both}.stage.playing .right{animation:right .56s var(--ease) both}.stage.playing .short{transform-origin:308px 202px;animation:shorten .3s var(--ease) .56s both}.stage.playing .difference{animation:resolve .24s var(--reveal) calc(var(--hero-duration) - .24s) both}@keyframes left{0%,28.5%{transform:translateX(-28px)}to{transform:none}}@keyframes right{0%,28.5%{transform:translateX(28px)}to{transform:none}}@keyframes shorten{from{transform:scaleX(1.517)}to{transform:none}}@keyframes resolve{from{opacity:0}to{opacity:1}}</style><style>@media(prefers-color-scheme:dark){.brand img{background:#EFF8ED}}</style></head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMzg1IDY2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPk1pcnJvcmVkUmVsZWFzZTwvdGl0bGU+PHN0eWxlPnN2Z3stLXBhcGVyOiNFRkY4RUQ7LS1pbms6IzExMkYyQTstLXByaW1hcnk6IzA3NTY0QzstLWFjY2VudDojOEIzQzIwOy0tc3VjY2VzczojMjE2NDNDOy0tZXJyb3I6IzkzMjkzMjstLWxpbmU6IzRDNkI1Q308L3N0eWxlPjx0ZXh0IHg9IjgiIHk9IjQ2IiBmaWxsPSJ2YXIoLS1pbmspIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLCBDb25zb2xhcywgJ0NvdXJpZXIgTmV3JywgbW9ub3NwYWNlIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iLTAuMDY1ZW0iPk1pcnJvcmVkUmVsZWFzZTwvdGV4dD48L3N2Zz4K" alt="MirroredRelease"></a>
+    <div class="links"><a href="#try">Open the browser demo</a><a href="#strategy">Workflow</a><a href="#limits">Limits</a></div>
+  </nav>
+</header>
+<main id="main" tabindex="-1" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow"><bdi>0.1.0</bdi></p>
+      <h1>Compare staged release snapshots</h1>
+      <p class="lead">Compare staged release directories or a staged directory and a supplied manifest by path, size, SHA-256 digest and POSIX permission bits.</p>
+      <div class="actions"><a class="button primary" href="#try">Open the browser demo</a><a class="button" href="#verify">Read the CLI workflow</a></div><p>You choose the reference.</p></div><table><caption><code>widget.txt</code> · Synthetic snapshots</caption><thead><tr><th scope="col">Field</th><th scope="col">Reference</th><th scope="col">Compared</th></tr></thead><tbody><tr ><th scope="row">Path</th><td><code>widget.txt</code></td><td><code>widget.txt</code></td></tr><tr ><th scope="row">Bytes</th><td><code>10</code></td><td><code>10</code></td></tr><tr ><th scope="row">SHA-256</th><td><code>872e06e8…</code></td><td data-difference><code>985be304…</code> · Digest differs</td></tr><tr ><th scope="row">POSIX mode</th><td><code>0644</code></td><td><code>0644</code></td></tr></tbody></table><div><figure class="stage"><svg viewBox="0 0 540 330" role="img" aria-labelledby="scene-title"><title id="scene-title">Two paired snapshots align. One digest row is shorter on the compared side.</title><path class="guide" stroke-dasharray="4 8" d="M270 45v247"/><g class="left"><text x="56" y="84" fill="var(--ink)" font-size="16">Reference</text><path fill="var(--primary)" d="M56 109h176v15H56zm0 43h176v15H56zm0 43h176v15H56zm0 43h176v15H56z"/></g><g class="right"><text x="308" y="84" fill="var(--ink)" font-size="16">Compared</text><path fill="var(--primary)" d="M308 109h176v15H308zm0 43h176v15H308zm0 86h176v15H308z"/><path class="short" fill="var(--primary)" d="M308 195h116v15H308z"/><g class="difference" fill="var(--accent)"><path d="M430 195h10v15h-10z"/><text x="308" y="287" font-size="16">Digest differs</text></g></g></svg></figure><button type="button" class="hero-replay" hidden>Replay illustration</button></div>
+  </header>
+  <div class="content">
+<section id="try" aria-labelledby="try-title"><h2 id="try-title">Same size. Different bytes.</h2><p>Synthetic walkthrough · expected output</p><p>Choose a sample, compare the evidence, then read the explanation.</p><div class="controls" id="sample-controls" hidden><button type="button" data-sample="0" aria-pressed="false">Match</button><button type="button" data-sample="1" aria-pressed="true">Drift</button></div><table><caption><code>widget.txt</code> · Synthetic snapshots</caption><thead><tr><th scope="col">Field</th><th scope="col">Reference</th><th scope="col">Compared</th></tr></thead><tbody><tr ><th scope="row">Path</th><td><code>widget.txt</code></td><td><code>widget.txt</code></td></tr><tr ><th scope="row">Bytes</th><td><code>10</code></td><td><code>10</code></td></tr><tr id="digest-row" data-difference><th scope="row">SHA-256</th><td><code>872e06e8e20fd73de257ef4c26da5c96800294ff0b0e5f9dd4cce99df58bd3bf</code></td><td><code><span id="candidate">985be304c6366240219b52285f15170f87468a5fe114c8b0c98ebe6021327a48</span></code></td></tr><tr ><th scope="row">POSIX mode</th><td><code>0644</code></td><td><code>0644</code></td></tr></tbody></table><p id="fixture-status" role="status"><bdi dir="ltr">CONTENT_MISMATCH · widget.txt · 3</bdi> · Different digests reveal different content at the same size. Investigate widget.txt and choose your reference.</p><noscript><p><bdi dir="ltr">IDENTICAL · 0</bdi> · All four fixture fields agree.</p></noscript><p>The browser displays fixture metadata. The local CLI reads and compares staged inputs. Choose the reference you want to use.</p><details id="discovery"><summary>Which field gives it away?</summary><div class="controls"><button type="button" data-guess="0">Relative path</button><button type="button" data-guess="1">Byte size</button><button type="button" data-guess="2">SHA-256</button><button type="button" data-guess="3">POSIX mode</button><button type="button" data-guess="4">Show answer</button></div><p id="answer" role="status"></p></details><section class="practice"><h3>Review checklist</h3><fieldset id="review-checks"><legend>Checks to complete</legend><label><input type="checkbox"> Relative path</label><label><input type="checkbox"> Byte size</label><label><input type="checkbox"> SHA-256</label><label><input type="checkbox"> POSIX mode</label><label><input type="checkbox"> Reference chosen</label></fieldset><div id="practice-controls" hidden><p>Save records your checklist selections. Practice details stay in this tab until you export them.</p><label>Fictional filename<input id="practice-name" maxlength="120" dir="auto"></label><label>Reference text<input id="practice-a" maxlength="120" dir="auto"></label><label>Compared text<input id="practice-b" maxlength="120" dir="auto"></label><label><input id="practice-details" type="checkbox"> Include practice details</label><h4>Text card preview</h4><pre id="practice-preview" dir="auto"></pre><div class="controls"><button type="button" id="practice-save">Save on this device</button><button type="button" id="practice-delete">Delete saved checklist</button><button type="button" id="practice-export">Download text card</button></div><p id="practice-status" role="status"></p></div><script>(function practiceClient(config) {
+  const byId = id => document.getElementById(id);
+  const key = (config.proof ? 'attestwright' : 'mirroredrelease')+'-review-v5';
+  const checks = [...byId('review-checks').querySelectorAll('input')];
+  const controls = byId('practice-controls');
+  const preview = byId('practice-preview');
+  const status = byId('practice-status');
+  const get = id => byId('practice-'+id);
+  let revision = 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) checks.forEach((box,i)=> { box.checked = saved[i] === true; });
+  } catch {}
+  async function describe(value) {
+    const bytes = new TextEncoder().encode(value);
+    try {
+      const digest = await crypto.subtle.digest('SHA-256',bytes);
+      return bytes.length+' '+config.bytes+' · '+Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+    } catch {
+      return bytes.length+' '+config.bytes+' · '+config.unavailable;
+    }
+  }
+  async function render() {
+    const latest = ++revision;
+    const lines = [config.label,...checks.map((box,i)=>(box.checked?'[x] ':'[ ] ')+config.fields[i])];
+    get('export').disabled = true;
+    if (get('details').checked) {
+      lines.push(get('name').value);
+      if (config.proof) lines.push(get('a').value);
+      else lines.push(...await Promise.all([describe(get('a').value),describe(get('b').value)]));
+    }
+    if (latest !== revision) return;
+    preview.textContent = lines.join('\n');
+    get('export').disabled = false;
+  }
+  controls.addEventListener('input',render);
+  checks.forEach(box=>box.addEventListener('change',render));
+  get('save').addEventListener('click',()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify(checks.map(box=>box.checked)));
+      status.textContent = config.saved;
+    } catch { status.textContent = config.error; }
+  });
+  get('delete').addEventListener('click',()=>{
+    try {
+      localStorage.removeItem(key);
+      checks.forEach(box=>{ box.checked = false; });
+      render();
+      status.textContent = config.deleted;
+    } catch { status.textContent = config.error; }
+  });
+  get('export').addEventListener('click',()=>{
+    const url = URL.createObjectURL(new Blob([preview.textContent],{type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'practice-card.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  controls.hidden = false;
+  render();
+})({"proof":false,"label":"Practice sample","fields":["Relative path","Byte size","SHA-256","POSIX mode","Reference chosen"],"saved":"Checklist saved.","deleted":"Saved checklist deleted.","error":"Local storage is unavailable.","bytes":"UTF-8 bytes","unavailable":"SHA-256 unavailable in this browser context."});</script></section><script>(function labClient(config) {
+  const byId = id => document.getElementById(id);
+  const controls = byId('sample-controls');
+  const choices = [...controls.querySelectorAll('button')];
+  const candidate = byId('candidate');
+  const answer = byId('answer');
+  let current = 1;
+  function render(index) {
+    current = index;
+    choices.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+    candidate.textContent = config.digests[index];
+    if (config.proof) {
+      const field = document.createElement(index ? 'mark' : 'span');
+      field.textContent = index ? 'complete coverage' : 'no failures';
+      byId('claim').replaceChildren('The synthetic test report shows ',field,'.');
+    } else {
+      byId('digest-row').toggleAttribute('data-difference',Boolean(index));
+      if (index) candidate.append(' · ',config.different);
+      answer.textContent = '';
+    }
+    const result = document.createElement('bdi');
+    result.dir = 'ltr';
+    result.textContent = config.verdicts[index];
+    byId('fixture-status').replaceChildren(result,' · '+config.notes[index]);
+  }
+  choices.forEach((button,i) => button.addEventListener('click',() => render(i)));
+  document.querySelectorAll('[data-guess]').forEach(button => button.addEventListener('click',() => {
+    answer.textContent = current ? config.answer : config.showDrift;
+  }));
+  render(0);
+  controls.hidden = false;
+})({"proof":false,"digests":["872e06e8e20fd73de257ef4c26da5c96800294ff0b0e5f9dd4cce99df58bd3bf","985be304c6366240219b52285f15170f87468a5fe114c8b0c98ebe6021327a48"],"verdicts":["IDENTICAL · 0","CONTENT_MISMATCH · widget.txt · 3"],"notes":["All four fixture fields agree.","Different digests reveal different content at the same size. Investigate widget.txt and choose your reference."],"answer":"SHA-256 gives it away. Equal byte counts can contain different bytes.","showDrift":"Select Drift to compare the changed file.","different":"Different"});</script></section>
+<section id="strategy" aria-labelledby="strategy-title">
+<h2 id="strategy-title">Where it fits in release review</h2>
+<div class="strategy-grid">
+<article><h3>Who it’s for</h3><p>Release owners comparing staged copies or checking a staged copy against a supplied manifest. Ideal customer fit is UNPROVEN.</p></article>
+<article><h3>The review problem</h3><p>A release file can keep its name and size while its contents change. The release owner needs a comparable record of where staged inputs differ.</p></article>
+<article><h3>When to use it</h3><p>Once the inputs are staged and before relying on their agreement. Market urgency is UNPROVEN.</p></article>
+<article><h3>Compared with checking names and sizes</h3><p>The comparison also checks SHA-256 and POSIX permission bits. The release owner chooses which copy or manifest to treat as the reference.</p></article>
+<article><h3>Where the verdict stops</h3><p>Agreement between selected inputs does not establish publisher identity, provenance or current remote contents. CLI behavior and platform coverage are UNPROVEN.</p></article>
+<article><h3>How it works</h3><p>3 steps</p><ol><li>Choose two disjoint staged snapshots, or one staged snapshot and a manifest outside its tree.</li><li>Compare exact relative paths, sizes, SHA-256 digests and POSIX mode bits.</li><li>Review the verdict and any per-path findings, then decide which input to use as the reference.</li></ol></article>
+</div>
+<div><h3>Frequently asked questions</h3><details><summary>Can I compare against a manifest?</summary><p>Yes. The documented workflow compares a staged directory against another staged directory or a supplied manifest.</p></details><details><summary>Which copy should I trust when they differ?</summary><p>The release owner chooses the reference. The comparison reports the differences.</p></details></div>
+</section>
+<section id="blue-ocean" lang="en" dir="ltr" aria-labelledby="bo-mirroredrelease-heading">
+  <style>
+#blue-ocean {
+  --bo-ink: var(--blue-ocean-ink, CanvasText);
+  --bo-line: color-mix(in srgb, var(--bo-ink) 65%, transparent);
+  --bo-tint: color-mix(in srgb, var(--accent, #8067d9) 10%, Canvas);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--bo-ink);
+  background: var(--blue-ocean-surface, Canvas);
+  text-align: start;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#blue-ocean :is(h2, h3, h4, p, figure, dl) { margin: 0; }
+#blue-ocean h3 { margin-block: 1.5rem .65rem; }
+#blue-ocean .bo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+#blue-ocean .bo-card {
+  padding: 1rem;
+  border: 1px solid var(--bo-line);
+  border-inline-start: .25rem solid var(--accent, #8067d9);
+  border-radius: .65rem;
+  background: var(--bo-tint);
+}
+#blue-ocean .bo-card ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+#blue-ocean svg { display: block; inline-size: 100%; max-inline-size: 45rem; margin-block: .65rem; }
+#blue-ocean .bo-axis { stroke: var(--bo-line); }
+#blue-ocean .bo-label { fill: currentColor; font: 15px system-ui, sans-serif; }
+#blue-ocean .bo-series {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#blue-ocean .bo-primary { stroke-width: 3.5; }
+#blue-ocean .bo-dash { stroke-dasharray: 9 6; }
+#blue-ocean .bo-dot { stroke-dasharray: 1 6; }
+#blue-ocean .bo-key { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; }
+#blue-ocean .bo-key li { display: flex; align-items: center; gap: .45rem; }
+#blue-ocean .bo-key-sample { inline-size: 2rem; flex: none; border-block-start: 3px solid currentColor; }
+#blue-ocean .bo-key-sample.bo-dash { border-block-start-style: dashed; }
+#blue-ocean .bo-key-sample.bo-dot { border-block-start-style: dotted; }
+#blue-ocean .bo-factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .25rem 1.75rem; padding-inline-start: 1.75rem; }
+#blue-ocean table { border-collapse: collapse; inline-size: 100%; table-layout: fixed; }
+#blue-ocean caption { text-align: start; padding-block: .65rem; }
+#blue-ocean :is(th, td) { border: 1px solid var(--bo-line); padding: .4rem; text-align: start; vertical-align: top; }
+#blue-ocean summary { cursor: pointer; }
+#blue-ocean dt { font-weight: 700; }
+#blue-ocean dd { margin: 0 0 .55rem; }
+#blue-ocean .bo-note { margin-block-start: .6rem; }
+</style>
+  <header >
+    <h2 id="bo-mirroredrelease-heading">Blue Ocean Strategy</h2>
+    <p><strong>Uncontested space sought.</strong> MirroredRelease is designed for release teams that need a parity decision from two local staged copies, or one staged copy and a supplied manifest.</p>
+    <p class="bo-note">CLI execution and platform coverage remain unproven.</p>
+  </header>
+  <h3>Four Actions</h3>
+  <div class="bo-grid">
+    <div class="bo-card">
+      <h4>Eliminate</h4>
+      <ul>
+        <li>Keep remote fetching outside the comparison by using staged local inputs.</li>
+        <li>Omit raw artifacts, digests, and manifest contents from the default skill response.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>Reduce</h4>
+      <ul>
+        <li>Use one selected workspace and two disjoint staged directories for a directory comparison.</li>
+        <li>Summarize mismatches by finding type and relative path.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>Raise</h4>
+      <ul>
+        <li>Compare SHA-256 digests alongside file sizes.</li>
+        <li>Check relative paths and POSIX permission bits as part of parity.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>Create</h4>
+      <ul>
+        <li>Use a supplied manifest as the comparison input for one staged directory.</li>
+        <li>Return a structured JSON verdict and keep the verdict open on scan errors.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 id="bo-mirroredrelease-canvas">Strategy Canvas</h3>
+  <figure aria-labelledby="bo-mirroredrelease-canvas">
+    <figcaption>UNPROVEN — scores reflect the team’s judgment of each approach’s emphasis in the workflow shown. 0 means outside that focus and 4 means central to it.</figcaption>
+    <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
+      <line class="bo-axis" x1="48" x2="568" y1="172" y2="172"/><text class="bo-label" x="24" y="177" text-anchor="middle">0</text>
+      <line class="bo-axis" x1="48" x2="568" y1="137" y2="137"/><text class="bo-label" x="24" y="142" text-anchor="middle">1</text>
+      <line class="bo-axis" x1="48" x2="568" y1="102" y2="102"/><text class="bo-label" x="24" y="107" text-anchor="middle">2</text>
+      <line class="bo-axis" x1="48" x2="568" y1="67" y2="67"/><text class="bo-label" x="24" y="72" text-anchor="middle">3</text>
+      <line class="bo-axis" x1="48" x2="568" y1="32" y2="32"/><text class="bo-label" x="24" y="37" text-anchor="middle">4</text>
+      <polyline class="bo-series bo-dot" points="48,32 135,172 221,137 308,172 395,172 481,172 568,137"/>
+      <polyline class="bo-series bo-dash" points="48,137 135,32 221,137 308,172 395,32 481,32 568,137"/>
+      <polyline class="bo-series bo-primary" points="48,32 135,32 221,32 308,32 395,32 481,137 568,32"/>
+      <text class="bo-label" x="48" y="200" text-anchor="middle">1</text>
+      <text class="bo-label" x="135" y="200" text-anchor="middle">2</text>
+      <text class="bo-label" x="221" y="200" text-anchor="middle">3</text>
+      <text class="bo-label" x="308" y="200" text-anchor="middle">4</text>
+      <text class="bo-label" x="395" y="200" text-anchor="middle">5</text>
+      <text class="bo-label" x="481" y="200" text-anchor="middle">6</text>
+      <text class="bo-label" x="568" y="200" text-anchor="middle">7</text>
+    </svg>
+    <ul class="bo-key" aria-hidden="true">
+      <li><span class="bo-key-sample bo-primary"></span><bdi>MirroredRelease</bdi></li>
+      <li><span class="bo-key-sample bo-dash"></span><bdi>GNU sha256sum checksum checks</bdi></li>
+      <li><span class="bo-key-sample bo-dot"></span><bdi>Recursive diff workflow</bdi></li>
+    </ul>
+    <ol class="bo-factors" aria-hidden="true">
+      <li>Directory-to-directory comparison</li>
+      <li>SHA-256 digest comparison</li>
+      <li>File size comparison</li>
+      <li>POSIX permission comparison</li>
+      <li>Checklist or manifest verification</li>
+      <li>Standalone digest calculation</li>
+      <li>Structured parity verdict</li>
+    </ol>
+    <details>
+      <summary>View the canvas as a table</summary>
+      <table>
+        <caption>Unproven emphasis scores, from 0 to 4</caption>
+        <thead><tr><th scope="col">Competing factor</th><th scope="col"><bdi>MirroredRelease</bdi></th><th scope="col"><bdi>GNU sha256sum checksum checks</bdi></th><th scope="col"><bdi>Recursive diff workflow</bdi></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Directory-to-directory comparison</th><td>4</td><td>1</td><td>4</td></tr>
+          <tr><th scope="row">2. SHA-256 digest comparison</th><td>4</td><td>4</td><td>0</td></tr>
+          <tr><th scope="row">3. File size comparison</th><td>4</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">4. POSIX permission comparison</th><td>4</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">5. Checklist or manifest verification</th><td>4</td><td>4</td><td>0</td></tr>
+          <tr><th scope="row">6. Standalone digest calculation</th><td>1</td><td>4</td><td>0</td></tr>
+          <tr><th scope="row">7. Structured parity verdict</th><td>4</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </figure>
+  <h3>Three Strategy Tests</h3>
+  <dl>
+    <dt>Focus</dt>
+    <dd>Parity for the staged release inputs the owner selects.</dd>
+    <dt>Divergence</dt>
+    <dd>Evaluate paths, sizes, digests, and permission bits in a single parity verdict.</dd>
+    <dt>Compelling tagline</dt>
+    <dd>Check that the staged copies agree before promotion.</dd>
+  </dl>
+  <p class="bo-note"><strong>Who is not served.</strong> Teams that need to establish which mirror is authoritative must choose their reference separately.</p>
+</section>
+
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Synthetic demo</h2>
+      <p>Run from the product root.</p>
+      <div class="stages">
+        <section class="stage"><h3>Match</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage match</code></pre><p>Expected: <bdi dir="ltr"><code>IDENTICAL</code></bdi> (exit 0).</p></section>
+        <section class="stage"><h3>Drift</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code></pre><p>Expected: <bdi dir="ltr"><code>CONTENT_MISMATCH</code></bdi> at <bdi dir="ltr"><code>widget.txt</code></bdi> (exit 3).</p></section>
+      </div>
+      <p>The two drift-stage copies have the same size and different digests. The release owner chooses the reference copy.</p>
+      <p>Actual CLI capture, host execution and demo timing are <bdi lang="en">UNPROVEN</bdi>.</p>
+    </section>
+    <section id="verify" class="guide">
+      <h2>Verify staged inputs</h2>
+      <div>
+        <p>Use this skill on explicit request. Python 3.11 on Linux is the target. The verify command is relative to the installed skill directory.</p>
+        <pre dir="ltr" lang="en"><code>python3 -I scripts/mirroredrelease.py verify --root=ROOT --mirror-a=A --mirror-b=B --output json</code></pre>
+        <p>For a directory and manifest, replace <bdi dir="ltr"><code>--mirror-b=B</code></bdi> with <bdi dir="ltr"><code>--manifest=FILE</code></bdi>. Use disjoint directories, keep the manifest outside the scanned directory and work with immutable snapshots or a workspace without concurrent writers.</p>
+      </div>
+    </section>
+    <section id="limits" class="guide">
+      <h2>Limits</h2>
+      <div>
+        <p><bdi lang="en">UNPROVEN</bdi>: CLI behavior, platform coverage, Linux filesystem enforcement, demo timing, distribution and host behavior.</p>
+        <p><bdi lang="en">UNPROVEN</bdi>: runtime behavior, host routing and instruction adherence.</p>
+        <p><bdi lang="en">UNPROVEN</bdi>: repository coordinates and name clearance.</p>
+        <p>The Apache-2.0 license follows the sibling convention and awaits owner confirmation.</p>
+      </div>
+    </section>
+
+
+</div>
+</main>
+
+<footer class="site-footer"><p>Apache-2.0 license · v0.1.0</p><div class="links"></div><small>Part of OmniMesh</small></footer>
+
+
+<script>(function sceneClient() {
+  const stage = document.querySelector('.stage');
+  const replay = document.querySelector('.hero-replay');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const settle = () => stage.classList.remove('playing');
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry])=>{ if (!entry.isIntersecting) settle(); }).observe(stage);
+  }
+  replay.hidden = false;
+  replay.addEventListener('click',()=>{
+    settle();
+    if (reduced.matches || document.hidden) return;
+    void stage.offsetWidth;
+    stage.classList.add('playing');
+  });
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) settle(); });
+  reduced.addEventListener('change',settle);
+})();(function launchClient() {
+  document.querySelectorAll('[data-launch-url]').forEach(link=>{
+    const url = link.dataset.launchUrl;
+    if (!url.includes('OWNER-'+'PLACEHOLDER')) {
+      link.href = url;
+      link.hidden = false;
+    }
+  });
+  const install = document.getElementById('launch-install');
+  if (install && !install.dataset.command.includes('<'+'owner'+'>')) {
+    install.querySelector('code').textContent = install.dataset.command;
+    install.hidden = false;
+  }
+})();</script></body>
+</html>

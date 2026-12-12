@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirroredRelease — قارن لقطات الإصدار المُعدّة</title>
+<meta name="description" content="قارن مجلدات الإصدار المُعدّة، أو مجلدًا مُعدًّا وقائمة ملفات مقدَّمة، حسب المسار والحجم وبصمة SHA-256 وبتّات أذونات POSIX.">
+
+
+
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPk1pcnJvcmVkUmVsZWFzZTwvdGl0bGU+PHN0eWxlPnN2Z3stLXBhcGVyOiNFRkY4RUQ7LS1pbms6IzExMkYyQTstLXByaW1hcnk6IzA3NTY0QzstLWFjY2VudDojOEIzQzIwOy0tc3VjY2VzczojMjE2NDNDOy0tZXJyb3I6IzkzMjkzMjstLWxpbmU6IzRDNkI1Q308L3N0eWxlPjxwYXRoIGZpbGw9InZhcigtLXByaW1hcnkpIiBkPSJNMiA1aDEydjRINnY1aDd2NEg2djVoOHY0SDJ6bTI4IDBIMTh2NGg4djVoLTR2NGg0djVoLTh2NGgxMnoiLz48cGF0aCBmaWxsPSJ2YXIoLS1hY2NlbnQpIiBkPSJNMTcgMTRoM3Y0aC0zeiIvPjwvc3ZnPgo=" type="image/svg+xml">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>:root{color-scheme:light dark;--paper:#EFF8ED;--ink:#112F2A;--primary:#07564C;--accent:#8B3C20;--success:#21643C;--error:#932932;--line:#4C6B5C;--shadow:inset 0 -2px 0 #436356;--type-display:ui-monospace, Consolas, 'Courier New', monospace;--type-body:'Segoe UI', Arial, sans-serif;--type-arabic:Tahoma, 'Segoe UI', Arial, sans-serif;--type-data:ui-monospace, Consolas, 'Courier New', monospace;--type-displayWeight:700;--type-displayTracking:-0.065em;--type-displayNumerals:tabular-nums lining-nums;--type-dataNumerals:tabular-nums lining-nums;--surface:2px;--control:2px;--ease:cubic-bezier(.4,0,.2,1);--reveal:linear;--hero-duration:920ms;--interaction:160ms}
+@media(prefers-color-scheme:dark){:root{--paper:#112C28;--ink:#E5FAEC;--primary:#8BE5D0;--accent:#FFC083;--success:#A7E9B0;--error:#FFADAD;--line:#A0C2B2;--shadow:none}}
+
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink)} body{margin:0;font:1rem/1.55 var(--type-body);overflow-wrap:anywhere}
+a{color:var(--primary);text-underline-offset:.2em} :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap, .site-footer{width:min(100% - 2rem,72rem);margin-inline:auto}.skip{position:absolute;inset-inline-start:1rem;top:-8rem;background:var(--paper);z-index:2}.skip:focus{top:1rem}
+.mast{border-block-end:1px solid var(--line)}.mast nav,.links,.actions,.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}.mast nav{justify-content:space-between;padding-block:.75rem}.brand img{display:block;max-width:55vw;width:12rem;height:auto}
+.links a,.button,button,select,summary{min-block-size:44px}.links a,.button,button,summary{padding:.55rem .8rem}
+.button,button, input:not([type=checkbox]):not([type=radio]),select,textarea{font:inherit;border:1px solid var(--primary);border-radius:var(--control);background:var(--paper);color:var(--primary)}
+.button,button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;text-decoration:none}
+.primary,button[aria-pressed=true]{background:var(--primary);color:var(--paper)} summary{cursor:pointer;font-weight:700;color:var(--primary)}
+h1,h2,h3{font-family:var(--type-display);font-weight:var(--type-displayWeight);letter-spacing:var(--type-displayTracking);font-variant-numeric:var(--type-displayNumerals);line-height:1.13}
+h1{font-size:clamp(2.4rem,5.9vw,5.15rem);margin:.15em 0}h2{font-size:clamp(1.65rem,3vw,2.55rem);margin-block:0 .65em}
+:lang(ar) :is(h1,h2,h3),html[lang=ar] body{font-family:var(--type-arabic);letter-spacing:normal;line-height:1.5}
+code,pre,[data-value]{font-family:var(--type-data);font-variant-numeric:var(--type-dataNumerals);direction:ltr;unicode-bidi:isolate}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid var(--primary);padding:.7rem;margin-block:.5rem;text-align:start}
+.hero{padding-block:clamp(1.75rem,5vw,4rem);border-block-end:2px solid var(--primary)}.hero>*{min-width:0}
+.lead{font-size:1.15rem;max-width:55ch}.stage{margin:0;border-block:2px solid var(--line)}.stage svg text{font-family:var(--type-body)} :lang(ar) .stage svg text{font-family:var(--type-arabic);direction:ltr} .stage svg{display:block;width:100%;height:auto}.guide{fill:none;stroke:var(--line);stroke-width:2}
+.hero-replay{margin-block:.5rem}
+.content>section{margin-block:clamp(2rem,5vw,4rem);scroll-margin-block-start:1rem}
+.strategy-grid,.stages,.pair,.review-scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+article,.review-box,.board,.pair>div,.scope-key{border:1px solid var(--line);padding:1rem;border-radius:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:.5rem;border:1px solid var(--line);text-align:start;vertical-align:top}caption{text-align:start;padding:.5rem 0}
+mark{background:none;color:var(--error);text-decoration:underline;text-decoration-thickness:.15em;text-underline-offset:.13em}
+[data-difference]{outline:2px solid var(--accent);outline-offset:-3px;color:var(--accent)}
+fieldset{margin:1rem 0;padding:1rem;min-inline-size:0;border:1px solid var(--line)}
+fieldset label,.practice label{display:block;padding:.35rem 0}input,select,textarea{max-inline-size:100%;min-block-size:44px}input[type=checkbox],input[type=radio]{min-block-size:0;accent-color:var(--primary)}
+.practice{margin-block:1.2rem}.practice input{display:block;width:min(100%,30rem)}.practice pre{min-block-size:4rem}
+.site-footer{border-block-start:1px solid var(--line);font-size:.9rem;padding-block:1rem 2rem}.site-footer small{display:block}
+.sr,.mkf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#blue-ocean{--blue-ocean-ink:var(--ink);--blue-ocean-surface:var(--paper);outline:1px solid var(--line)}
+#blue-ocean .bo-card{--bo-line:var(--line);--bo-tint:var(--paper);border-radius:var(--surface);box-shadow:var(--shadow)}
+#blue-ocean .bo-primary{color:var(--primary)} #blue-ocean .bo-axis{--bo-line:var(--line)} #blue-ocean .bo-label{font-family:var(--type-body)}
+.arcade{padding-block:2rem}.arcade h1{font-size:clamp(2.3rem,6vw,4.5rem)}.clock{font-variant-numeric:tabular-nums}.board{margin-block:1rem}.board legend{font-weight:700}.board label{display:flex;align-items:center;min-height:44px;gap:.5rem}.board select{display:block;width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-replay{display:none}}
+.hero{text-align:center}.hero .lead,.hero .stage,.hero table{margin-inline:auto}.hero .stage,.hero table{max-width:48rem}.hero .actions{justify-content:center;margin-block:1rem}.hero table th,.hero table td{width:33.333%}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.pair>div+div{border-inline-start:2px dashed var(--line)}.strategy-grid article{border-block-end:3px solid var(--primary)}
+.stage.playing .left{animation:left .56s var(--ease) both}.stage.playing .right{animation:right .56s var(--ease) both}.stage.playing .short{transform-origin:308px 202px;animation:shorten .3s var(--ease) .56s both}.stage.playing .difference{animation:resolve .24s var(--reveal) calc(var(--hero-duration) - .24s) both}@keyframes left{0%,28.5%{transform:translateX(-28px)}to{transform:none}}@keyframes right{0%,28.5%{transform:translateX(28px)}to{transform:none}}@keyframes shorten{from{transform:scaleX(1.517)}to{transform:none}}@keyframes resolve{from{opacity:0}to{opacity:1}}</style><style>@media(prefers-color-scheme:dark){.brand img{background:#EFF8ED}}</style></head>
+<body id="top">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="mast">
+  <nav class="wrap" aria-label="التنقّل الرئيسي">
+    <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMzg1IDY2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPk1pcnJvcmVkUmVsZWFzZTwvdGl0bGU+PHN0eWxlPnN2Z3stLXBhcGVyOiNFRkY4RUQ7LS1pbms6IzExMkYyQTstLXByaW1hcnk6IzA3NTY0QzstLWFjY2VudDojOEIzQzIwOy0tc3VjY2VzczojMjE2NDNDOy0tZXJyb3I6IzkzMjkzMjstLWxpbmU6IzRDNkI1Q308L3N0eWxlPjx0ZXh0IHg9IjgiIHk9IjQ2IiBmaWxsPSJ2YXIoLS1pbmspIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLCBDb25zb2xhcywgJ0NvdXJpZXIgTmV3JywgbW9ub3NwYWNlIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iLTAuMDY1ZW0iPk1pcnJvcmVkUmVsZWFzZTwvdGV4dD48L3N2Zz4K" alt="MirroredRelease"></a>
+    <div class="links"><a href="#try">جرّب المثال في المتصفح</a><a href="#strategy">آلية العمل</a><a href="#limits">الحدود</a></div>
+  </nav>
+</header>
+<main id="main" tabindex="-1" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow"><bdi>0.1.0</bdi></p>
+      <h1>قارن لقطات الإصدار المُعدّة</h1>
+      <p class="lead">قارن مجلدات الإصدار المُعدّة، أو مجلدًا مُعدًّا وقائمة ملفات مقدَّمة، حسب المسار والحجم وبصمة <bdi>SHA-256</bdi> وبتّات أذونات <bdi>POSIX</bdi>.</p>
+      <div class="actions"><a class="button primary" href="#try">افتح العرض في المتصفّح</a><a class="button" href="#verify">اقرأ خطوات سطر الأوامر</a></div><p>أنت تختار المرجع.</p></div><table><caption><code>widget.txt</code> · نسختان اصطناعيتان</caption><thead><tr><th scope="col">الحقل</th><th scope="col">المرجع</th><th scope="col">المقارنة</th></tr></thead><tbody><tr ><th scope="row">المسار</th><td><code>widget.txt</code></td><td><code>widget.txt</code></td></tr><tr ><th scope="row">البايتات</th><td><code>10</code></td><td><code>10</code></td></tr><tr ><th scope="row">SHA-256</th><td><code>872e06e8…</code></td><td data-difference><code>985be304…</code> · بصمة مختلفة</td></tr><tr ><th scope="row">أذونات POSIX</th><td><code>0644</code></td><td><code>0644</code></td></tr></tbody></table><div><figure class="stage"><svg viewBox="0 0 540 330" role="img" aria-labelledby="scene-title"><title id="scene-title">تصطف نسختان، وتختلف البصمة في النسخة المقارَنة.</title><path class="guide" stroke-dasharray="4 8" d="M270 45v247"/><g class="left"><text x="56" y="84" fill="var(--ink)" font-size="16">المرجع</text><path fill="var(--primary)" d="M56 109h176v15H56zm0 43h176v15H56zm0 43h176v15H56zm0 43h176v15H56z"/></g><g class="right"><text x="308" y="84" fill="var(--ink)" font-size="16">المقارنة</text><path fill="var(--primary)" d="M308 109h176v15H308zm0 43h176v15H308zm0 86h176v15H308z"/><path class="short" fill="var(--primary)" d="M308 195h116v15H308z"/><g class="difference" fill="var(--accent)"><path d="M430 195h10v15h-10z"/><text x="308" y="287" font-size="16">بصمة مختلفة</text></g></g></svg></figure><button type="button" class="hero-replay" hidden>أعد عرض الرسم</button></div>
+  </header>
+  <div class="content">
+<section id="try" aria-labelledby="try-title"><h2 id="try-title">الحجم نفسه، لكن المحتوى مختلف.</h2><p>شرح اصطناعي · النتائج المتوقّعة</p><p>اختر عيّنة وقارن الأدلة ثم اقرأ التفسير.</p><div class="controls" id="sample-controls" hidden><button type="button" data-sample="0" aria-pressed="false">تطابق</button><button type="button" data-sample="1" aria-pressed="true">اختلاف</button></div><table><caption><code>widget.txt</code> · نسختان اصطناعيتان</caption><thead><tr><th scope="col">الحقل</th><th scope="col">المرجع</th><th scope="col">المقارنة</th></tr></thead><tbody><tr ><th scope="row">المسار</th><td><code>widget.txt</code></td><td><code>widget.txt</code></td></tr><tr ><th scope="row">البايتات</th><td><code>10</code></td><td><code>10</code></td></tr><tr id="digest-row" data-difference><th scope="row">SHA-256</th><td><code>872e06e8e20fd73de257ef4c26da5c96800294ff0b0e5f9dd4cce99df58bd3bf</code></td><td><code><span id="candidate">985be304c6366240219b52285f15170f87468a5fe114c8b0c98ebe6021327a48</span></code></td></tr><tr ><th scope="row">أذونات POSIX</th><td><code>0644</code></td><td><code>0644</code></td></tr></tbody></table><p id="fixture-status" role="status"><bdi dir="ltr">CONTENT_MISMATCH · widget.txt · 3</bdi> · تكشف البصمتان المختلفتان عن اختلاف المحتوى رغم تساوي الحجم. افحص الملف واختر مرجعك.</p><noscript><p><bdi dir="ltr">IDENTICAL · 0</bdi> · تتطابق حقول العيّنة الأربعة.</p></noscript><p>يعرض المتصفّح بيانات العيّنة. وتقرأ أداة سطر الأوامر المدخلات المجهّزة وتقارنها. اختر المرجع الذي تريد استخدامه.</p><details id="discovery"><summary>أي حقل يكشف الاختلاف؟</summary><div class="controls"><button type="button" data-guess="0">المسار النسبي</button><button type="button" data-guess="1">الحجم بالبايت</button><button type="button" data-guess="2">SHA-256</button><button type="button" data-guess="3">أذونات POSIX</button><button type="button" data-guess="4">اعرض الإجابة</button></div><p id="answer" role="status"></p></details><section class="practice"><h3>قائمة المراجعة</h3><fieldset id="review-checks"><legend>عناصر المراجعة</legend><label><input type="checkbox"> المسار النسبي</label><label><input type="checkbox"> الحجم بالبايت</label><label><input type="checkbox"> SHA-256</label><label><input type="checkbox"> أذونات POSIX</label><label><input type="checkbox"> تحديد المرجع</label></fieldset><div id="practice-controls" hidden><p>يحفظ زر الحفظ اختياراتك في القائمة. تبقى تفاصيل التدريب في هذه الصفحة إلى أن تصدّرها.</p><label>اسم ملف خيالي<input id="practice-name" maxlength="120" dir="auto"></label><label>نص المرجع<input id="practice-a" maxlength="120" dir="auto"></label><label>النص المقارن<input id="practice-b" maxlength="120" dir="auto"></label><label><input id="practice-details" type="checkbox"> أدرج تفاصيل التدريب</label><h4>معاينة البطاقة النصّية</h4><pre id="practice-preview" dir="auto"></pre><div class="controls"><button type="button" id="practice-save">احفظ على هذا الجهاز</button><button type="button" id="practice-delete">احذف قائمة المراجعة المحفوظة</button><button type="button" id="practice-export">نزّل البطاقة النصّية</button></div><p id="practice-status" role="status"></p></div><script>(function practiceClient(config) {
+  const byId = id => document.getElementById(id);
+  const key = (config.proof ? 'attestwright' : 'mirroredrelease')+'-review-v5';
+  const checks = [...byId('review-checks').querySelectorAll('input')];
+  const controls = byId('practice-controls');
+  const preview = byId('practice-preview');
+  const status = byId('practice-status');
+  const get = id => byId('practice-'+id);
+  let revision = 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) checks.forEach((box,i)=> { box.checked = saved[i] === true; });
+  } catch {}
+  async function describe(value) {
+    const bytes = new TextEncoder().encode(value);
+    try {
+      const digest = await crypto.subtle.digest('SHA-256',bytes);
+      return bytes.length+' '+config.bytes+' · '+Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+    } catch {
+      return bytes.length+' '+config.bytes+' · '+config.unavailable;
+    }
+  }
+  async function render() {
+    const latest = ++revision;
+    const lines = [config.label,...checks.map((box,i)=>(box.checked?'[x] ':'[ ] ')+config.fields[i])];
+    get('export').disabled = true;
+    if (get('details').checked) {
+      lines.push(get('name').value);
+      if (config.proof) lines.push(get('a').value);
+      else lines.push(...await Promise.all([describe(get('a').value),describe(get('b').value)]));
+    }
+    if (latest !== revision) return;
+    preview.textContent = lines.join('\n');
+    get('export').disabled = false;
+  }
+  controls.addEventListener('input',render);
+  checks.forEach(box=>box.addEventListener('change',render));
+  get('save').addEventListener('click',()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify(checks.map(box=>box.checked)));
+      status.textContent = config.saved;
+    } catch { status.textContent = config.error; }
+  });
+  get('delete').addEventListener('click',()=>{
+    try {
+      localStorage.removeItem(key);
+      checks.forEach(box=>{ box.checked = false; });
+      render();
+      status.textContent = config.deleted;
+    } catch { status.textContent = config.error; }
+  });
+  get('export').addEventListener('click',()=>{
+    const url = URL.createObjectURL(new Blob([preview.textContent],{type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'practice-card.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  controls.hidden = false;
+  render();
+})({"proof":false,"label":"عيّنة تدريبية","fields":["المسار النسبي","الحجم بالبايت","SHA-256","أذونات POSIX","تحديد المرجع"],"saved":"حُفظت القائمة.","deleted":"حُذفت القائمة المحفوظة.","error":"التخزين المحلي غير متاح.","bytes":"بايتات UTF-8","unavailable":"بصمة SHA-256 غير متاحة في سياق المتصفّح هذا."});</script></section><script>(function labClient(config) {
+  const byId = id => document.getElementById(id);
+  const controls = byId('sample-controls');
+  const choices = [...controls.querySelectorAll('button')];
+  const candidate = byId('candidate');
+  const answer = byId('answer');
+  let current = 1;
+  function render(index) {
+    current = index;
+    choices.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+    candidate.textContent = config.digests[index];
+    if (config.proof) {
+      const field = document.createElement(index ? 'mark' : 'span');
+      field.textContent = index ? 'complete coverage' : 'no failures';
+      byId('claim').replaceChildren('The synthetic test report shows ',field,'.');
+    } else {
+      byId('digest-row').toggleAttribute('data-difference',Boolean(index));
+      if (index) candidate.append(' · ',config.different);
+      answer.textContent = '';
+    }
+    const result = document.createElement('bdi');
+    result.dir = 'ltr';
+    result.textContent = config.verdicts[index];
+    byId('fixture-status').replaceChildren(result,' · '+config.notes[index]);
+  }
+  choices.forEach((button,i) => button.addEventListener('click',() => render(i)));
+  document.querySelectorAll('[data-guess]').forEach(button => button.addEventListener('click',() => {
+    answer.textContent = current ? config.answer : config.showDrift;
+  }));
+  render(0);
+  controls.hidden = false;
+})({"proof":false,"digests":["872e06e8e20fd73de257ef4c26da5c96800294ff0b0e5f9dd4cce99df58bd3bf","985be304c6366240219b52285f15170f87468a5fe114c8b0c98ebe6021327a48"],"verdicts":["IDENTICAL · 0","CONTENT_MISMATCH · widget.txt · 3"],"notes":["تتطابق حقول العيّنة الأربعة.","تكشف البصمتان المختلفتان عن اختلاف المحتوى رغم تساوي الحجم. افحص الملف واختر مرجعك."],"answer":"الاختلاف في بصمة SHA-256. قد يتساوى الحجم رغم اختلاف المحتوى.","showDrift":"اختر الاختلاف لمقارنة الملف المعدّل.","different":"مختلفتان"});</script></section>
+<section id="strategy" aria-labelledby="strategy-title">
+<h2 id="strategy-title">دور الأداة في مراجعة الإصدار</h2>
+<div class="strategy-grid">
+<article><h3>لمن صُمّمت الأداة؟</h3><p>لمسؤولي الإصدارات الذين يقارنون نسخًا مُعدّة أو يتحقّقون من نسخة مُعدّة بالرجوع إلى بيان ملفات مقدّم. مدى ملاءمتها لهذه الفئة غير مثبت (UNPROVEN).</p></article>
+<article><h3>مشكلة المراجعة</h3><p>قد يتغيّر محتوى ملف الإصدار مع بقاء اسمه وحجمه. يحتاج مسؤول الإصدار إلى معرفة مواضع الاختلاف بين المدخلات المُعدّة.</p></article>
+<article><h3>متى تُستخدم؟</h3><p>بعد إعداد المدخلات وقبل الاعتماد على تطابقها. مدى إلحاح الحاجة في السوق غير مثبت (UNPROVEN).</p></article>
+<article><h3>مقارنةً بفحص الأسماء والأحجام</h3><p>يشمل الفحص بصمات SHA-256 وبتّات أذونات POSIX أيضًا. يختار مسؤول الإصدار النسخة أو البيان المرجعي.</p></article>
+<article><h3>حدود النتيجة</h3><p>اتفاق المدخلات المختارة لا يثبت هوية الناشر أو مصدر الملفات أو محتوى النسخ البعيدة حاليًا. سلوك الأداة وتغطية المنصّات غير مثبتَين (UNPROVEN).</p></article>
+<article><h3>كيف تعمل الأداة؟</h3><p>3 خطوات</p><ol><li>اختر لقطتين مُعدّتَين في مجلدين منفصلين، أو لقطة واحدة وبيان ملفات خارج مجلدها.</li><li>قارن المسارات النسبية بحروفها الأصلية، وأحجام الملفات، وبصمات SHA-256، وبتّات أذونات POSIX.</li><li>راجع نتيجة المقارنة والاختلافات لكل مسار، ثم اختر المدخل الذي ستعتمده مرجعًا.</li></ol></article>
+</div>
+<div><h3>أسئلة شائعة</h3><details><summary>هل يمكن المقارنة ببيان ملفات؟</summary><p>نعم. تتيح آلية العمل الموثّقة مقارنة مجلد مُعدّ بمجلد آخر أو ببيان ملفات مقدّم.</p></details><details><summary>أيّ النسختين أعتمد عند الاختلاف؟</summary><p>يختار مسؤول الإصدار النسخة المرجعية، وتبيّن الأداة مواضع الاختلاف.</p></details></div>
+</section>
+<section id="blue-ocean" lang="ar" dir="rtl" aria-labelledby="bo-mirroredrelease-heading">
+  <style>
+#blue-ocean {
+  --bo-ink: var(--blue-ocean-ink, CanvasText);
+  --bo-line: color-mix(in srgb, var(--bo-ink) 65%, transparent);
+  --bo-tint: color-mix(in srgb, var(--accent, #8067d9) 10%, Canvas);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--bo-ink);
+  background: var(--blue-ocean-surface, Canvas);
+  text-align: start;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#blue-ocean :is(h2, h3, h4, p, figure, dl) { margin: 0; }
+#blue-ocean h3 { margin-block: 1.5rem .65rem; }
+#blue-ocean .bo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+#blue-ocean .bo-card {
+  padding: 1rem;
+  border: 1px solid var(--bo-line);
+  border-inline-start: .25rem solid var(--accent, #8067d9);
+  border-radius: .65rem;
+  background: var(--bo-tint);
+}
+#blue-ocean .bo-card ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+#blue-ocean svg { display: block; inline-size: 100%; max-inline-size: 45rem; margin-block: .65rem; }
+#blue-ocean .bo-axis { stroke: var(--bo-line); }
+#blue-ocean .bo-label { fill: currentColor; font: 15px system-ui, sans-serif; }
+#blue-ocean .bo-series {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#blue-ocean .bo-primary { stroke-width: 3.5; }
+#blue-ocean .bo-dash { stroke-dasharray: 9 6; }
+#blue-ocean .bo-dot { stroke-dasharray: 1 6; }
+#blue-ocean .bo-key { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; }
+#blue-ocean .bo-key li { display: flex; align-items: center; gap: .45rem; }
+#blue-ocean .bo-key-sample { inline-size: 2rem; flex: none; border-block-start: 3px solid currentColor; }
+#blue-ocean .bo-key-sample.bo-dash { border-block-start-style: dashed; }
+#blue-ocean .bo-key-sample.bo-dot { border-block-start-style: dotted; }
+#blue-ocean .bo-factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .25rem 1.75rem; padding-inline-start: 1.75rem; }
+#blue-ocean table { border-collapse: collapse; inline-size: 100%; table-layout: fixed; }
+#blue-ocean caption { text-align: start; padding-block: .65rem; }
+#blue-ocean :is(th, td) { border: 1px solid var(--bo-line); padding: .4rem; text-align: start; vertical-align: top; }
+#blue-ocean summary { cursor: pointer; }
+#blue-ocean dt { font-weight: 700; }
+#blue-ocean dd { margin: 0 0 .55rem; }
+#blue-ocean .bo-note { margin-block-start: .6rem; }
+</style>
+  <header >
+    <h2 id="bo-mirroredrelease-heading">استراتيجية المحيط الأزرق</h2>
+    <p><strong>المجال الذي نسعى إلى فتحه.</strong> صُمّم MirroredRelease لفرق الإصدارات التي تحتاج إلى حسم التطابق بين نسختين محلّيتين أُعدّتا للنشر، أو بين نسخة محلّية وقائمة ملفات مرجعية مقدّمة.</p>
+    <p class="bo-note">لا يزال تشغيل أداة سطر الأوامر ومدى دعمها للمنصّات غير مثبتَين.</p>
+  </header>
+  <h3>الإجراءات الأربعة</h3>
+  <div class="bo-grid">
+    <div class="bo-card">
+      <h4>الاستبعاد</h4>
+      <ul>
+        <li>استبعد تنزيل الملفات من المقارنة باستخدام مدخلات محلّية مُعدّة مسبقًا.</li>
+        <li>استبعد ملفات الإصدار الخام وبصماتها ومحتوى القائمة المرجعية من الردّ الافتراضي للمهارة.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>التقليص</h4>
+      <ul>
+        <li>احصر مقارنة المجلدات في مساحة عمل يختارها المستخدم ومجلدين منفصلين.</li>
+        <li>اختصر تقرير الاختلافات في نوع كل اختلاف ومساره النسبي.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>التعزيز</h4>
+      <ul>
+        <li>قارن بصمات SHA-256 إلى جانب أحجام الملفات.</li>
+        <li>أدرج المسارات النسبية وبتّات أذونات POSIX ضمن فحص التطابق.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>الابتكار</h4>
+      <ul>
+        <li>قارِن مجلدًا معدًّا للنشر بقائمة ملفات مرجعية مقدّمة.</li>
+        <li>قدّم نتيجة منظّمة بصيغة JSON واترك الحكم معلّقًا إذا تعذّر إكمال الفحص.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 id="bo-mirroredrelease-canvas">منحنيات القيمة</h3>
+  <figure aria-labelledby="bo-mirroredrelease-canvas">
+    <figcaption>UNPROVEN — هذه الدرجات تقدير غير مثبت من الفريق لمدى تركيز كل نهج على العامل ضمن سير العمل الموضّح. الصفر يعني أن العامل خارج نطاق التركيز، و٤ يعني أنه في صلبه.</figcaption>
+    <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
+      <line class="bo-axis" x1="48" x2="568" y1="172" y2="172"/><text class="bo-label" x="591" y="177" text-anchor="middle">٠</text>
+      <line class="bo-axis" x1="48" x2="568" y1="137" y2="137"/><text class="bo-label" x="591" y="142" text-anchor="middle">١</text>
+      <line class="bo-axis" x1="48" x2="568" y1="102" y2="102"/><text class="bo-label" x="591" y="107" text-anchor="middle">٢</text>
+      <line class="bo-axis" x1="48" x2="568" y1="67" y2="67"/><text class="bo-label" x="591" y="72" text-anchor="middle">٣</text>
+      <line class="bo-axis" x1="48" x2="568" y1="32" y2="32"/><text class="bo-label" x="591" y="37" text-anchor="middle">٤</text>
+      <polyline class="bo-series bo-dot" points="568,32 481,172 395,137 308,172 221,172 135,172 48,137"/>
+      <polyline class="bo-series bo-dash" points="568,137 481,32 395,137 308,172 221,32 135,32 48,137"/>
+      <polyline class="bo-series bo-primary" points="568,32 481,32 395,32 308,32 221,32 135,137 48,32"/>
+      <text class="bo-label" x="568" y="200" text-anchor="middle">١</text>
+      <text class="bo-label" x="481" y="200" text-anchor="middle">٢</text>
+      <text class="bo-label" x="395" y="200" text-anchor="middle">٣</text>
+      <text class="bo-label" x="308" y="200" text-anchor="middle">٤</text>
+      <text class="bo-label" x="221" y="200" text-anchor="middle">٥</text>
+      <text class="bo-label" x="135" y="200" text-anchor="middle">٦</text>
+      <text class="bo-label" x="48" y="200" text-anchor="middle">٧</text>
+    </svg>
+    <ul class="bo-key" aria-hidden="true">
+      <li><span class="bo-key-sample bo-primary"></span><bdi>MirroredRelease</bdi></li>
+      <li><span class="bo-key-sample bo-dash"></span><bdi>فحص البصمات باستخدام GNU sha256sum</bdi></li>
+      <li><span class="bo-key-sample bo-dot"></span><bdi>المقارنة التكرارية باستخدام diff</bdi></li>
+    </ul>
+    <ol class="bo-factors" aria-hidden="true" style="list-style-type: arabic-indic">
+      <li>المقارنة بين مجلّدين</li>
+      <li>مقارنة بصمات SHA-256</li>
+      <li>مقارنة أحجام الملفات</li>
+      <li>مقارنة أذونات POSIX</li>
+      <li>التحقّق بقائمة بصمات أو ملفات</li>
+      <li>حساب البصمات كخطوة مستقلة</li>
+      <li>نتيجة تطابق منظّمة</li>
+    </ol>
+    <details>
+      <summary>عرض درجات المقارنة في جدول</summary>
+      <table>
+        <caption>درجات تقديرية غير مثبتة من ٠ إلى ٤</caption>
+        <thead><tr><th scope="col">عامل المقارنة</th><th scope="col"><bdi>MirroredRelease</bdi></th><th scope="col"><bdi>فحص البصمات باستخدام GNU sha256sum</bdi></th><th scope="col"><bdi>المقارنة التكرارية باستخدام diff</bdi></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">١. المقارنة بين مجلّدين</th><td>٤</td><td>١</td><td>٤</td></tr>
+          <tr><th scope="row">٢. مقارنة بصمات SHA-256</th><td>٤</td><td>٤</td><td>٠</td></tr>
+          <tr><th scope="row">٣. مقارنة أحجام الملفات</th><td>٤</td><td>١</td><td>١</td></tr>
+          <tr><th scope="row">٤. مقارنة أذونات POSIX</th><td>٤</td><td>٠</td><td>٠</td></tr>
+          <tr><th scope="row">٥. التحقّق بقائمة بصمات أو ملفات</th><td>٤</td><td>٤</td><td>٠</td></tr>
+          <tr><th scope="row">٦. حساب البصمات كخطوة مستقلة</th><td>١</td><td>٤</td><td>٠</td></tr>
+          <tr><th scope="row">٧. نتيجة تطابق منظّمة</th><td>٤</td><td>١</td><td>١</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </figure>
+  <h3>اختبارات الاستراتيجية الثلاثة</h3>
+  <dl>
+    <dt>التركيز</dt>
+    <dd>التركيز على تطابق مدخلات الإصدار التي يختارها المسؤول عنه.</dd>
+    <dt>التمايز</dt>
+    <dd>اجمع المسارات والأحجام والبصمات وبتّات الأذونات في نتيجة تطابق واحدة.</dd>
+    <dt>عبارة موجزة وجذّابة</dt>
+    <dd>تحقّق من تطابق النسخ المُعدّة قبل اعتماد الإصدار للمرحلة التالية.</dd>
+  </dl>
+  <p class="bo-note"><strong>لمن لا يناسب هذا النهج.</strong> على الفرق التي تحتاج إلى معرفة المرآة المعتمدة أن تحدّد المرجع في خطوة منفصلة.</p>
+</section>
+
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">عرض تجريبي ببيانات اصطناعية</h2>
+      <p>شغّل الأمرين من المجلد الجذر للمنتج.</p>
+      <div class="stages">
+        <section class="stage"><h3>التطابق</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage match</code></pre><p>النتيجة المتوقعة: <bdi dir="ltr"><code>IDENTICAL</code></bdi> (رمز الخروج 0).</p></section>
+        <section class="stage"><h3>الاختلاف</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code></pre><p>النتيجة المتوقعة: <bdi dir="ltr"><code>CONTENT_MISMATCH</code></bdi> في <bdi dir="ltr"><code>widget.txt</code></bdi> (رمز الخروج 3).</p></section>
+      </div>
+      <p>النسختان في مرحلة الاختلاف متساويتان في الحجم وتختلف بصمتاهما. يختار مالك الإصدار النسخة المرجعية.</p>
+      <p>لم يُثبت بعد تسجيل مخرجات سطر الأوامر فعليًا أو تشغيل العرض في البيئة المضيفة أو قياس مدته (<bdi lang="en">UNPROVEN</bdi>).</p>
+    </section>
+    <section id="verify" class="guide">
+      <h2>تحقّق من المدخلات المُعدّة</h2>
+      <div>
+        <p>استخدم هذه المهارة عند طلبها صراحةً. تستهدف المهارة Python 3.11 على Linux. يُشغَّل أمر التحقّق بالنسبة إلى مجلد المهارة المثبّتة.</p>
+        <pre dir="ltr" lang="en"><code>python3 -I scripts/mirroredrelease.py verify --root=ROOT --mirror-a=A --mirror-b=B --output json</code></pre>
+        <p>لمقارنة مجلد بقائمة ملفات، استبدل <bdi dir="ltr"><code>--mirror-b=B</code></bdi> بـ <bdi dir="ltr"><code>--manifest=FILE</code></bdi>. استخدم مجلدات منفصلة، وأبقِ قائمة الملفات خارج المجلد المفحوص، واعمل على لقطات ثابتة أو في مساحة عمل لا تُجرى فيها عمليات كتابة متزامنة.</p>
+      </div>
+    </section>
+    <section id="limits" class="guide">
+      <h2>الحدود</h2>
+      <div>
+        <p>لم يُثبت بعد (<bdi lang="en">UNPROVEN</bdi>) سلوك واجهة سطر الأوامر أو تغطية المنصات أو إنفاذ القيود على نظام ملفات Linux أو مدة العرض أو التوزيع أو سلوك البيئة المضيفة.</p>
+        <p>لم يُثبت بعد (<bdi lang="en">UNPROVEN</bdi>) سلوك وقت التشغيل أو توجيه الطلب في البيئة المضيفة أو الالتزام بالتعليمات.</p>
+        <p>لم يُثبت بعد (<bdi lang="en">UNPROVEN</bdi>) عنوان المستودع أو التحقق من إتاحة الاسم.</p>
+        <p>يتبع ترخيص <bdi>Apache-2.0</bdi> النهج المتّبع في المنتجات الشقيقة وينتظر تأكيد المالك.</p>
+      </div>
+    </section>
+
+
+</div>
+</main>
+
+<footer class="site-footer"><p>رخصة Apache-2.0 · الإصدار v0.1.0</p><div class="links"></div><small>جزء من OmniMesh</small></footer>
+
+
+<script>(function sceneClient() {
+  const stage = document.querySelector('.stage');
+  const replay = document.querySelector('.hero-replay');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const settle = () => stage.classList.remove('playing');
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry])=>{ if (!entry.isIntersecting) settle(); }).observe(stage);
+  }
+  replay.hidden = false;
+  replay.addEventListener('click',()=>{
+    settle();
+    if (reduced.matches || document.hidden) return;
+    void stage.offsetWidth;
+    stage.classList.add('playing');
+  });
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) settle(); });
+  reduced.addEventListener('change',settle);
+})();(function launchClient() {
+  document.querySelectorAll('[data-launch-url]').forEach(link=>{
+    const url = link.dataset.launchUrl;
+    if (!url.includes('OWNER-'+'PLACEHOLDER')) {
+      link.href = url;
+      link.hidden = false;
+    }
+  });
+  const install = document.getElementById('launch-install');
+  if (install && !install.dataset.command.includes('<'+'owner'+'>')) {
+    install.querySelector('code').textContent = install.dataset.command;
+    install.hidden = false;
+  }
+})();</script></body>
+</html>

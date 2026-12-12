@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
-<title id="title">MirroredRelease — Compare staged release snapshots</title>
-<rect width="1200" height="630" fill="#EDF5E7"/>
-<rect x="712" y="52" width="436" height="526" fill="#CDEB94" stroke="#5E735F"/>
-<g transform="translate(754 194) scale(1.1)"><path d="M20 24h112v172H20zM188 24h112v172H188z" fill="#FAFFF6" stroke="#203D91" stroke-width="4"/>
-<path d="M40 63h72m96 0h72M40 95h72m96 0h72M40 127h72m96 0h44M40 159h72m96 0h72" stroke="#203D91" stroke-width="8"/>
-<path d="M160 12v196" stroke="#405849" stroke-width="2" stroke-dasharray="4 8"/></g>
-<g transform="translate(64 66) scale(3)"><rect width="16" height="16" rx="2" fill="#203D91"/><path d="M2 3h4v2H4v6h2v2H2zm12 0h-4v2h2v6h-2v2h4zM6 7h4v2H6z" fill="#CDEB94"/></g>
-<g font-family="system-ui, sans-serif" fill="#172A23">
-<text x="132" y="101" font-size="32" font-weight="750">MirroredRelease</text>
-<text x="64" y="272" font-size="76" font-weight="750">Compare staged</text>
-<text x="64" y="359" font-size="76" font-weight="750">release snapshots</text>
-<text x="64" y="530" font-size="27" fill="#405849">0.1.0</text>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title"><title id="title">MirroredRelease — Compare the two sides of a staged release.</title><style>svg{--paper:#EFF8ED;--ink:#112F2A;--primary:#07564C;--accent:#8B3C20;--success:#21643C;--error:#932932;--line:#4C6B5C}</style><rect width="1200" height="630" fill="var(--paper)"/><g transform="translate(72 54) scale(1.25)"><path fill="var(--primary)" d="M2 5h12v4H6v5h7v4H6v5h8v4H2zm28 0H18v4h8v5h-4v4h4v5h-8v4h12z"/><path fill="var(--accent)" d="M17 14h3v4h-3z"/></g><text x="128" y="85" fill="var(--ink)" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="31" font-weight="700" letter-spacing="-0.065em">MirroredRelease</text><g transform="translate(262 246) scale(1.25)"><path fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 8" d="M270 45v247"/><g class="left"><text x="56" y="84" fill="var(--ink)" font-size="16">Reference</text><path fill="var(--primary)" d="M56 109h176v15H56zm0 43h176v15H56zm0 43h176v15H56zm0 43h176v15H56z"/></g><g class="right"><text x="308" y="84" fill="var(--ink)" font-size="16">Compared</text><path fill="var(--primary)" d="M308 109h176v15H308zm0 43h176v15H308zm0 86h176v15H308z"/><path class="short" fill="var(--primary)" d="M308 195h116v15H308z"/><g class="difference" fill="var(--accent)"><path d="M430 195h10v15h-10z"/><text x="308" y="287" font-size="16">Synthetic comparison · digest differs</text></g></g></g><text x="600" y="180" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="63" font-weight="700" letter-spacing="-0.065em"><tspan x="600">Compare the two sides</tspan><tspan x="600" dy="71.82">of a staged release.</tspan></text><text x="72" y="586" fill="var(--ink)" font-family="system-ui, sans-serif" font-size="17">OmniMesh</text></svg>
