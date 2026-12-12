@@ -1,0 +1,24 @@
+Synthetic demo expected output. Actual CLI capture UNPROVEN.
+
+demo --stage match (expected exit 0)
+IDENTICAL
+A: 1 files, 10 bytes
+B: 1 files, 10 bytes
+Paired paths: 1
+MISSING_A: 0
+MISSING_B: 0
+SIZE_MISMATCH: 0
+CONTENT_MISMATCH: 0
+MODE_MISMATCH: 0
+
+demo --stage drift (expected exit 3)
+MISMATCH
+A: 1 files, 10 bytes
+B: 1 files, 10 bytes
+Paired paths: 1
+MISSING_A: 0
+MISSING_B: 0
+SIZE_MISMATCH: 0
+CONTENT_MISMATCH: 1
+MODE_MISMATCH: 0
+CONTENT_MISMATCH "widget.txt" A=872e06e8e20fd73de257ef4c26da5c96800294ff0b0e5f9dd4cce99df58bd3bf B=985be304c6366240219b52285f15170f87468a5fe114c8b0c98ebe6021327a48

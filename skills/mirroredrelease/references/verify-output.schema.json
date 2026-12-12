@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MirroredRelease verify report v1",
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "files_a",
+        "files_b",
+        "bytes_a",
+        "bytes_b",
+        "paired_paths",
+        "counts"
+      ],
+      "properties": {
+        "files_a": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_b": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes_a": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes_b": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paired_paths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "MISSING_A",
+            "MISSING_B",
+            "SIZE_MISMATCH",
+            "CONTENT_MISMATCH",
+            "MODE_MISMATCH"
+          ],
+          "properties": {
+            "MISSING_A": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "MISSING_B": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "SIZE_MISMATCH": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "CONTENT_MISMATCH": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "MODE_MISMATCH": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "finding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "type"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^(?![\\s\\S]*[\\\\:<>\"|?*\\u0000-\\u001f\\u007f-\\u009f])(?!(?:[^/]+/)*(?:[Cc][Oo][Nn](?:[Ii\\u0131][Nn]\\$|[Oo][Uu][Tt]\\$)?|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|(?:[Cc][Oo][Mm]|[Ll][Pp][Tt])[1-9\\u00b9\\u00b2\\u00b3]) *(?:[./]|$))(?!(?:[^/]+/)*[^/]*[. ](?:/|$))[^/]+(?:/[^/]+){0,63}$"
+            },
+            "type": {
+              "const": "MISSING_A"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "type"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^(?![\\s\\S]*[\\\\:<>\"|?*\\u0000-\\u001f\\u007f-\\u009f])(?!(?:[^/]+/)*(?:[Cc][Oo][Nn](?:[Ii\\u0131][Nn]\\$|[Oo][Uu][Tt]\\$)?|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|(?:[Cc][Oo][Mm]|[Ll][Pp][Tt])[1-9\\u00b9\\u00b2\\u00b3]) *(?:[./]|$))(?!(?:[^/]+/)*[^/]*[. ](?:/|$))[^/]+(?:/[^/]+){0,63}$"
+            },
+            "type": {
+              "const": "MISSING_B"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "type",
+            "a",
+            "b"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^(?![\\s\\S]*[\\\\:<>\"|?*\\u0000-\\u001f\\u007f-\\u009f])(?!(?:[^/]+/)*(?:[Cc][Oo][Nn](?:[Ii\\u0131][Nn]\\$|[Oo][Uu][Tt]\\$)?|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|(?:[Cc][Oo][Mm]|[Ll][Pp][Tt])[1-9\\u00b9\\u00b2\\u00b3]) *(?:[./]|$))(?!(?:[^/]+/)*[^/]*[. ](?:/|$))[^/]+(?:/[^/]+){0,63}$"
+            },
+            "type": {
+              "const": "SIZE_MISMATCH"
+            },
+            "a": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "b": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "type",
+            "a",
+            "b"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^(?![\\s\\S]*[\\\\:<>\"|?*\\u0000-\\u001f\\u007f-\\u009f])(?!(?:[^/]+/)*(?:[Cc][Oo][Nn](?:[Ii\\u0131][Nn]\\$|[Oo][Uu][Tt]\\$)?|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|(?:[Cc][Oo][Mm]|[Ll][Pp][Tt])[1-9\\u00b9\\u00b2\\u00b3]) *(?:[./]|$))(?!(?:[^/]+/)*[^/]*[. ](?:/|$))[^/]+(?:/[^/]+){0,63}$"
+            },
+            "type": {
+              "const": "CONTENT_MISMATCH"
+            },
+            "a": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "b": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "type",
+            "a",
+            "b"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^(?![\\s\\S]*[\\\\:<>\"|?*\\u0000-\\u001f\\u007f-\\u009f])(?!(?:[^/]+/)*(?:[Cc][Oo][Nn](?:[Ii\\u0131][Nn]\\$|[Oo][Uu][Tt]\\$)?|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|(?:[Cc][Oo][Mm]|[Ll][Pp][Tt])[1-9\\u00b9\\u00b2\\u00b3]) *(?:[./]|$))(?!(?:[^/]+/)*[^/]*[. ](?:/|$))[^/]+(?:/[^/]+){0,63}$"
+            },
+            "type": {
+              "const": "MODE_MISMATCH"
+            },
+            "a": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 511
+            },
+            "b": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 511
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "status",
+        "summary",
+        "mismatches",
+        "error"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "status": {
+          "const": "IDENTICAL"
+        },
+        "summary": {
+          "$ref": "#/$defs/summary"
+        },
+        "mismatches": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "error": {
+          "const": null
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "status",
+        "summary",
+        "mismatches",
+        "error"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "status": {
+          "const": "MISMATCH"
+        },
+        "summary": {
+          "$ref": "#/$defs/summary"
+        },
+        "mismatches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          },
+          "minItems": 1
+        },
+        "error": {
+          "const": null
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "status",
+        "summary",
+        "mismatches",
+        "error"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "status": {
+          "const": "ERROR"
+        },
+        "summary": {
+          "const": null
+        },
+        "mismatches": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code"
+          ],
+          "properties": {
+            "code": {
+              "enum": [
+                "INPUT_ERROR",
+                "INVALID_MANIFEST"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

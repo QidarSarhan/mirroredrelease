@@ -1,0 +1,43 @@
+{
+  "name": "mirroredrelease",
+  "version": "0.1.0",
+  "display_name": "MirroredRelease",
+  "short_description": "Compare staged release snapshots",
+  "default_prompt": "Use $mirroredrelease to run the demo.",
+  "allow_implicit_invocation": false,
+  "keywords": [
+    "release assets",
+    "mirror parity",
+    "sha256",
+    "manifest"
+  ],
+  "repo": "QidarSarhan/mirroredrelease",
+  "facts": {
+    "scripts": {
+      "value": 1,
+      "label": "planned standard-library skill script"
+    },
+    "dependencies": {
+      "value": 0,
+      "label": "planned third-party runtime dependencies"
+    }
+  },
+  "pipeline": [
+    {
+      "title": "Validate local inputs",
+      "detail": "Resolve selected operands under the workspace anchor."
+    },
+    {
+      "title": "Compare staged files",
+      "detail": "Compare exact relative paths, sizes, SHA-256 digests and POSIX permission bits."
+    },
+    {
+      "title": "Report findings",
+      "detail": "Report file-level differences or a stable input error."
+    }
+  ],
+  "limits": [
+    "UNPROVEN: CLI behavior, Linux filesystem enforcement, demo timing, distribution and host behavior.",
+    "Repository: https://github.com/QidarSarhan/mirroredrelease. Apache-2.0 licensed. Name clearance is **UNPROVEN**; this is not a trademark search."
+  ]
+}
