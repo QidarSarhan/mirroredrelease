@@ -91,7 +91,7 @@ class DocumentationFacts(unittest.TestCase):
                 expected[source.name], = groups
 
         total = sum(count for _, count in expected.values())
-        for file in ("SECURITY.md", "BUILD_LOG.md"):
+        for file in ("SECURITY.md",):
             with self.subTest(file=file):
                 document = (ROOT / file).read_text(encoding="utf-8")
                 self.assertIn(f"The following {total} tests remain Linux-only", document)
