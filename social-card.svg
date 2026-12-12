@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+<title id="title">MirroredRelease — Compare staged release snapshots</title>
+<rect width="1200" height="630" fill="#EDF5E7"/>
+<rect x="712" y="52" width="436" height="526" fill="#CDEB94" stroke="#5E735F"/>
+<g transform="translate(754 194) scale(1.1)"><path d="M20 24h112v172H20zM188 24h112v172H188z" fill="#FAFFF6" stroke="#203D91" stroke-width="4"/>
+<path d="M40 63h72m96 0h72M40 95h72m96 0h72M40 127h72m96 0h44M40 159h72m96 0h72" stroke="#203D91" stroke-width="8"/>
+<path d="M160 12v196" stroke="#405849" stroke-width="2" stroke-dasharray="4 8"/></g>
+<g transform="translate(64 66) scale(3)"><rect width="16" height="16" rx="2" fill="#203D91"/><path d="M2 3h4v2H4v6h2v2H2zm12 0h-4v2h2v6h-2v2h4zM6 7h4v2H6z" fill="#CDEB94"/></g>
+<g font-family="system-ui, sans-serif" fill="#172A23">
+<text x="132" y="101" font-size="32" font-weight="750">MirroredRelease</text>
+<text x="64" y="272" font-size="76" font-weight="750">Compare staged</text>
+<text x="64" y="359" font-size="76" font-weight="750">release snapshots</text>
+<text x="64" y="530" font-size="27" fill="#405849">0.1.0</text>
+</g>
+</svg>
