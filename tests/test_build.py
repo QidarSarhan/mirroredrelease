@@ -220,7 +220,7 @@ class BuildTests(unittest.TestCase):
             bundle.extractall(extracted, members=ENTRIES)
         skill = extracted / SLUG
         script = Path("scripts/mirroredrelease.py")
-        transcript = ["Synthetic demo expected output. Actual CLI capture UNPROVEN.\n"]
+        transcript = ["Expected output for the synthetic match and drift stages. Run the README demo commands to compare.\n"]
         for stage, status, code in (("match", "IDENTICAL", 0), ("drift", "MISMATCH", 3)):
             with self.subTest(stage=stage):
                 args = ("demo", "--stage", stage)

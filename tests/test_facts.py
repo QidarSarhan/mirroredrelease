@@ -207,7 +207,7 @@ class DocumentationFacts(unittest.TestCase):
     def test_expected_transcript_matches_bundled_cli(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("docs/demo/mirroredrelease-output.txt", readme)
-        sections = [b"Synthetic demo expected output. Actual CLI capture UNPROVEN.\n"]
+        sections = [b"Expected output for the synthetic match and drift stages. Run the README demo commands to compare.\n"]
         for stage, code, status in STAGES:
             with self.subTest(stage=stage):
                 self.assertIn(f"demo --stage {stage}", readme)

@@ -2,4 +2,4 @@
 
 ## 0.1.0 (initial release)
 
-- Scaffolded product metadata and froze the CLI, comparison and JSON contracts.
+- Added staged directory and manifest comparison, JSON output, and match and drift demos.

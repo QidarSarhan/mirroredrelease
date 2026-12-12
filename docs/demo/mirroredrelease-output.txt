@@ -1,4 +1,4 @@
-Synthetic demo expected output. Actual CLI capture UNPROVEN.
+Expected output for the synthetic match and drift stages. Run the README demo commands to compare.
 
 demo --stage match (expected exit 0)
 IDENTICAL

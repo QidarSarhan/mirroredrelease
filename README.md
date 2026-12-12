@@ -1,10 +1,12 @@
 # MirroredRelease
 
+**Status** · v0.1.0, first public release.
+
 MirroredRelease compares staged release directories or a staged directory and a supplied manifest by path, size, SHA-256 digest and POSIX permission bits.
 
-The entry point is `python3 -I skills/mirroredrelease/scripts/mirroredrelease.py`. Python 3.11 on Linux is the target. CLI behavior and platform coverage are **UNPROVEN**. [CLI and format contract](skills/mirroredrelease/references/input-format.md) · [Limits](skills/mirroredrelease/references/limits.md)
+Run `python3 -I skills/mirroredrelease/scripts/mirroredrelease.py` on Linux with Python 3.11. The runtime needs Linux mount IDs. [CLI and format contract](skills/mirroredrelease/references/input-format.md) · [Limits](skills/mirroredrelease/references/limits.md)
 
-## Synthetic demo
+## Quick Start
 
 Run from the product root.
 
@@ -15,6 +17,37 @@ python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift
 
 The match stage should report `IDENTICAL` (exit 0). The drift stage should report `CONTENT_MISMATCH` at `widget.txt` (exit 3). The two drift-stage copies have the same size and different digests. The release owner chooses the reference copy.
 
-In a skill host, invoke "Use $mirroredrelease to run the match and drift demo." Actual CLI capture, host execution and demo timing are **UNPROVEN**. [Expected synthetic transcript](docs/demo/mirroredrelease-output.txt)
+After installing the skill, invoke “Use $mirroredrelease to run the match and drift demo.” Compare the statuses and exits with the [expected synthetic transcript](docs/demo/mirroredrelease-output.txt). Time that invocation to measure host latency.
 
-Repository: https://github.com/QidarSarhan/mirroredrelease. Apache-2.0 licensed. Name clearance is **UNPROVEN**; this is not a trademark search.
+Apache-2.0 licensed.
+
+## Install
+
+Build `dist/mirroredrelease-skill.zip` with `python3 -I tools/build.py --dist`. The archive contains the standalone `mirroredrelease/` skill folder.
+
+Copy the full `skills/mirroredrelease/` directory from the checkout to the matching project location. Each path below ends at the installed skill directory.
+
+| Host | Project location |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/mirroredrelease/` |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/mirroredrelease/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/mirroredrelease/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) | `.github/skills/mirroredrelease/` |
+| [Cursor](https://cursor.com/docs/context/skills) | `.cursor/skills/mirroredrelease/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/mirroredrelease/` |
+| [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | In Customize > Skills, upload a ZIP with `mirroredrelease/` at the archive root and `mirroredrelease/SKILL.md` inside it. |
+
+Ask the host to use mirroredrelease explicitly. Check discovery with a synthetic example before supplying your own inputs. CI covers the terminal workflow and package checks.
+
+The CLI needs a Linux execution environment even when installed in a host.
+
+## Verified
+
+These checks are configured in CI. See the workflow runs for results by commit.
+
+| Check | CI command and scope | Runner and Python |
+| --- | --- | --- |
+| Unit tests | `python -I -W error -m unittest discover -s tests`. Filesystem-backed parity and manifest cases, plus both synthetic demo stages. | Ubuntu on 3.11 |
+| Package check | `python -I tools/build.py --check` | Ubuntu on 3.11 |
+
+[CI workflow runs](https://github.com/QidarSarhan/mirroredrelease/actions/workflows/ci.yml)

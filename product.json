@@ -15,11 +15,11 @@
   "facts": {
     "scripts": {
       "value": 1,
-      "label": "planned standard-library skill script"
+      "label": "standard-library skill script"
     },
     "dependencies": {
       "value": 0,
-      "label": "planned third-party runtime dependencies"
+      "label": "third-party runtime dependencies"
     }
   },
   "pipeline": [
@@ -37,7 +37,7 @@
     }
   ],
   "limits": [
-    "UNPROVEN: CLI behavior, Linux filesystem enforcement, demo timing, distribution and host behavior.",
-    "Repository: https://github.com/QidarSarhan/mirroredrelease. Apache-2.0 licensed. Name clearance is **UNPROVEN**; this is not a trademark search."
+    "Run the match and drift demos on Linux with Python 3.11.",
+    "Check host discovery by invoking both synthetic stages and comparing the reported statuses with the README."
   ]
 }

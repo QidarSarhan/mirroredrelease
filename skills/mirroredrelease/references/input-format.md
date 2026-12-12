@@ -1,6 +1,6 @@
 # CLI and format contract
 
-These interfaces are planned for v0.1.0. Runtime behavior is **UNPROVEN**.
+This is the v0.1.0 CLI contract. Run both README demo stages on Linux to check the bundled examples.
 
 ```text
 demo [--stage match|drift] [--output text|json]
