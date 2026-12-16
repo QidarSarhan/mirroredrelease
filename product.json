@@ -5,6 +5,10 @@
   "short_description": "Compare staged release snapshots",
   "default_prompt": "Use $mirroredrelease to run the demo.",
   "allow_implicit_invocation": false,
+  "generated_readmes": [
+    "README.md",
+    "README.ar.md"
+  ],
   "keywords": [
     "release assets",
     "mirror parity",

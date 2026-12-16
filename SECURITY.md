@@ -8,9 +8,9 @@ The [limits](skills/mirroredrelease/references/limits.md) describe the filesyste
 
 ## Known limits
 
-The builder caps `product.json` and each required bundle source file at 1 MiB.
+The builder caps `product.json`, each required bundle source, documentation input and previous checksum at 1 MiB each. Use a trusted build tree. Descriptor and path checks detect changes during individual reads, but cannot guarantee a consistent snapshot across files.
 
-Verification retains paths from both trees. CPython can use roughly 16 KiB for each near-limit path containing a non-BMP character. Manifest generation can allocate the complete JSON before the 16 MiB output check. This allocation estimate uses up to 10,000 paths per tree. To check a 256 MiB worker, run `verify` and `manifest` on synthetic trees of that size under the worker's memory cap.
+The CLI retains at most 16 MiB of UTF-8 file paths per scanned tree plus fingerprint records. Verification streams findings after counting them. Manifest generation checks the 16 MiB document budget incrementally. JSON parsing, directory spelling checks and Python object overhead still require additional memory. Test under the intended worker limit with long Unicode paths and dense manifests.
 
 ## Windows coverage
 

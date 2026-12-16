@@ -20,6 +20,7 @@ MAX_DESCENDANTS = 50_000
 MAX_INPUT_BYTES = 64 * 1024**3
 READ_CHUNK_BYTES = 1024**2
 MAX_MANIFEST_BYTES = 16 * 1024**2
+MAX_TREE_PATH_BYTES = 16 * 1024**2
 VERSION = "0.1.0"
 _SKILL_DIR = Path(os.path.abspath(__file__)).parents[1]
 _SCHEMAS = {
@@ -262,26 +263,32 @@ def _fingerprint(fd, opened):
     return digest.hexdigest()
 
 
-def scan_tree(anchor, path):
+def scan_tree(anchor, path, *, compact=False):
     """Return manifest-shaped fingerprints ordered by relative UTF-8 path bytes."""
     entries = []
     total_bytes = 0
+    path_bytes = 0
     with walk_files(anchor, path) as files:
         for relative_path, fd, opened in files:
             if len(entries) == MAX_FILES:
                 raise InputError("Input tree exceeds the file limit.")
+            key = relative_path.encode("utf-8")
+            path_bytes += len(key)
+            if path_bytes > MAX_TREE_PATH_BYTES:
+                raise InputError("Input tree exceeds the aggregate path byte limit.")
             total_bytes += opened.st_size
             if total_bytes > MAX_INPUT_BYTES:
                 raise InputError("Input tree exceeds the byte limit.")
             entries.append({
-                "path": relative_path,
+                "path": key if compact else relative_path,
                 "size": opened.st_size,
                 "mode": opened.st_mode & 0o777,
                 "sha256": _fingerprint(fd, opened),
             })
     if not entries:
         raise InputError("Input tree contains no regular files.")
-    return sorted(entries, key=lambda entry: entry["path"].encode("utf-8"))
+    entries.sort(key=lambda entry: entry["path"])
+    return entries
 
 
 def _unique_object(pairs):
@@ -420,11 +427,22 @@ def load_manifest(anchor, mirror_a, path):
 
 def generate_manifest(anchor, path):
     """Return deterministic UTF-8 JSON bytes for the scanned tree."""
-    document = {"version": 1, "hash_algorithm": "sha256", "entries": scan_tree(anchor, path)}
-    data = (json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
-    if len(data) > MAX_MANIFEST_BYTES:
-        raise ManifestError("Manifest exceeds the document byte limit.")
-    return data
+    entries = scan_tree(anchor, path, compact=True)
+    data = bytearray()
+
+    def append(chunk):
+        if len(data) + len(chunk) > MAX_MANIFEST_BYTES:
+            raise ManifestError("Manifest exceeds the document byte limit.")
+        data.extend(chunk)
+
+    append(b'{"version":1,"hash_algorithm":"sha256","entries":[')
+    for index, entry in enumerate(entries):
+        if index:
+            append(b",")
+        item = dict(entry, path=entry["path"].decode("utf-8"))
+        append(json.dumps(item, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    append(b"]}\n")
+    return bytes(data)
 
 
 _FINDING_EXIT_CODES = {
@@ -441,28 +459,40 @@ _PAIRED_FIELDS = (
 )
 
 
-def compare_entries(entries_a, entries_b):
-    """Return (report, exit_code) for two validated sets of fingerprint entries."""
-    by_path_a = {entry["path"]: entry for entry in entries_a}
-    by_path_b = {entry["path"]: entry for entry in entries_b}
-    paths_a, paths_b = by_path_a.keys(), by_path_b.keys()
-    mismatches = []
-    for path in sorted(paths_a | paths_b, key=str.encode):
-        if path not in paths_a:
-            mismatches.append({"path": path, "type": "MISSING_A"})
-        elif path not in paths_b:
-            mismatches.append({"path": path, "type": "MISSING_B"})
+def _findings(entries_a, entries_b):
+    """Merge sorted fingerprints without building a union or retaining findings."""
+    a, b = iter(entries_a), iter(entries_b)
+    left, right = next(a, None), next(b, None)
+    while left is not None or right is not None:
+        if left is None or (right is not None and right["path"] < left["path"]):
+            yield {"path": right["path"], "type": "MISSING_A"}
+            right = next(b, None)
+        elif right is None or left["path"] < right["path"]:
+            yield {"path": left["path"], "type": "MISSING_B"}
+            left = next(a, None)
         else:
             for finding_type, field in _PAIRED_FIELDS:
-                value_a = by_path_a[path][field]
-                value_b = by_path_b[path][field]
+                value_a, value_b = left[field], right[field]
                 if value_a != value_b:
-                    mismatches.append({
-                        "path": path, "type": finding_type, "a": value_a, "b": value_b,
-                    })
+                    yield {"path": left["path"], "type": finding_type,
+                           "a": value_a, "b": value_b}
+            left, right = next(a, None), next(b, None)
+
+
+def _decoded_findings(entries_a, entries_b):
+    for finding in _findings(entries_a, entries_b):
+        finding["path"] = finding["path"].decode("utf-8")
+        yield finding
+
+
+def compare_entries(entries_a, entries_b, *, compact=False):
+    """The CLI supplies sorted UTF-8 keys and consumes a second merge lazily."""
+    if not compact:
+        entries_a = sorted(entries_a, key=lambda entry: entry["path"])
+        entries_b = sorted(entries_b, key=lambda entry: entry["path"])
 
     counts = dict.fromkeys(_FINDING_EXIT_CODES, 0)
-    for finding in mismatches:
+    for finding in _findings(entries_a, entries_b):
         counts[finding["type"]] += 1
     exit_code = min(
         (_FINDING_EXIT_CODES[kind] for kind, total in counts.items() if total),
@@ -470,16 +500,17 @@ def compare_entries(entries_a, entries_b):
     )
     report = {
         "schema_version": 1,
-        "status": "MISMATCH" if mismatches else "IDENTICAL",
+        "status": "MISMATCH" if exit_code else "IDENTICAL",
         "summary": {
-            "files_a": len(by_path_a),
-            "files_b": len(by_path_b),
-            "bytes_a": sum(entry["size"] for entry in by_path_a.values()),
-            "bytes_b": sum(entry["size"] for entry in by_path_b.values()),
-            "paired_paths": len(paths_a & paths_b),
+            "files_a": len(entries_a),
+            "files_b": len(entries_b),
+            "bytes_a": sum(entry["size"] for entry in entries_a),
+            "bytes_b": sum(entry["size"] for entry in entries_b),
+            "paired_paths": len(entries_a) - counts["MISSING_B"],
             "counts": counts,
         },
-        "mismatches": mismatches,
+        "mismatches": (_decoded_findings(entries_a, entries_b) if compact
+                       else list(_findings(entries_a, entries_b))),
         "error": None,
     }
     return report, exit_code
@@ -547,12 +578,14 @@ def _parser():
 def _verify(root, mirror_a, other, *, manifest=False):
     require_disjoint(mirror_a, other)
     with open_anchor(root) as anchor:
-        entries_a = scan_tree(anchor, mirror_a)
+        entries_a = scan_tree(anchor, mirror_a, compact=True)
         if manifest:
             entries_b = load_manifest(anchor, mirror_a, other)
+            for entry in entries_b:
+                entry["path"] = entry["path"].encode("utf-8")
         else:
-            entries_b = scan_tree(anchor, other)
-    return compare_entries(entries_a, entries_b)
+            entries_b = scan_tree(anchor, other, compact=True)
+    return compare_entries(entries_a, entries_b, compact=True)
 
 
 def _read_schema(name):

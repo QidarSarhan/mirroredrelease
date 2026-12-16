@@ -8,14 +8,16 @@ Run `python3 -I skills/mirroredrelease/scripts/mirroredrelease.py` on Linux with
 
 ## Quick Start
 
-Run from the product root.
+[العربية](README.ar.md)
+
+Run from the product root on Linux with Python 3.11.
 
 ```sh
 python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage match
 python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift
 ```
 
-The match stage should report `IDENTICAL` (exit 0). The drift stage should report `CONTENT_MISMATCH` at `widget.txt` (exit 3). The two drift-stage copies have the same size and different digests. The release owner chooses the reference copy.
+The match stage reports `IDENTICAL` (exit 0). Drift reports `MISMATCH` (exit 3). With `--output json`, check `status` for the verdict and `mismatches[0].type` for `CONTENT_MISMATCH`. The two copies of `widget.txt` have the same size and different digests. The release owner chooses the reference copy.
 
 After installing the skill, invoke “Use $mirroredrelease to run the match and drift demo.” Compare the statuses and exits with the [expected synthetic transcript](docs/demo/mirroredrelease-output.txt). Time that invocation to measure host latency.
 

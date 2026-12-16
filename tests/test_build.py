@@ -37,11 +37,15 @@ ENTRIES = [
 
 class BuildTests(unittest.TestCase):
     def setUp(self):
-        workspace = self.enterContext(tempfile.TemporaryDirectory())
-        self.root = Path(workspace)
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.root = Path(workspace.name)
         (self.root / "tools").mkdir()
         shutil.copyfile(ROOT / "tools/build.py", self.root / "tools/build.py")
         shutil.copyfile(ROOT / "product.json", self.root / "product.json")
+        (self.root / "docs").mkdir()
+        for name in ("README.md", "README.ar.md", "docs/quickstart.md.in", "docs/README.ar.md.in"):
+            shutil.copyfile(ROOT / name, self.root / name)
         for name in ENTRIES:
             source = Path("skills", name)
             destination = self.root / source
@@ -145,6 +149,62 @@ class BuildTests(unittest.TestCase):
                                       "build: product.json must identify mirroredrelease\n"))
         self.assertEqual(result.stdout, "")
 
+    def test_checksum_growth_after_open_aborts_publication(self):
+        self.dist.mkdir()
+        checksum = self.dist / "SHA256SUMS"
+        checksum.write_bytes(b"old")
+        module = runpy.run_path(str(self.root / "tools/build.py"))
+        publish = module["_publish"]
+        original = os.fstat
+        calls = []
+
+        def grow_after_stat(fd):
+            info = original(fd)
+            if not calls:
+                calls.append(fd)
+                with checksum.open("ab") as stream:
+                    stream.write(b"x" * 16)
+            return info
+
+        with patch.dict(publish.__globals__, MAX_BUILD_FILE_BYTES=16):
+            with patch.object(os, "fstat", grow_after_stat):
+                with self.assertRaisesRegex(module["BuildError"], "SHA256SUMS exceeds"):
+                    publish(b"new", b"new")
+        self.assertEqual(checksum.read_bytes(), b"old" + b"x" * 16)
+        self.assertFalse((self.dist / ARCHIVE).exists())
+
+    def test_unrelated_dist_file_is_preserved(self):
+        self.dist.mkdir()
+        other = self.dist / "keep"
+        other.write_bytes(b"original")
+        result = self.run_build("--dist")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("unrelated", result.stderr)
+        self.assertEqual(other.read_bytes(), b"original")
+
+    def test_regenerate_bilingual_quick_start_and_check_drift(self):
+        english = self.root / "README.md"
+        arabic = self.root / "README.ar.md"
+        original = english.read_bytes()
+        english.write_bytes(original.replace(b"## Quick Start\n", b"## Quick Start\nstale\n"))
+        arabic.unlink()
+        self.assertEqual(self.run_build("--check").returncode, 1)
+        result = self.run_build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(english.read_bytes(), original)
+        self.assertEqual(arabic.read_bytes(), (self.root / "docs/README.ar.md.in").read_bytes())
+        self.assertEqual(self.run_build("--check").returncode, 0)
+        for guide in (english, arabic, self.root / SKILL / "SKILL.md"):
+            content = guide.read_text(encoding="utf-8")
+            for token in ("Linux", "Python 3.11", "demo --stage match", "demo --stage drift",
+                          "`status`", "`IDENTICAL`", "`MISMATCH`", "`mismatches[0].type`",
+                          "`CONTENT_MISMATCH`", "`widget.txt`"):
+                self.assertIn(token, content)
+        for stage in ("match", "drift"):
+            command = f"python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage {stage}"
+            self.assertIn(command, arabic.read_text(encoding="utf-8"))
+        self.assertIn("رمز الخروج 3", arabic.read_text(encoding="utf-8"))
+
     def test_failed_distribution_replacement_preserves_existing_pair(self):
         archive = self.make_dist()
         checksum = self.dist / "SHA256SUMS"
@@ -154,17 +214,36 @@ class BuildTests(unittest.TestCase):
             stream.write(b"\n# Changed input\n")
 
         build = runpy.run_path(str(self.root / "tools/build.py"))["main"]
-        replace = Path.replace
-        for denied in (checksum, archive):
-            with self.subTest(denied=denied):
-                def replace_or_deny(source, destination):
-                    if destination == denied:
-                        raise PermissionError("injected replacement failure")
-                    return replace(source, destination)
 
-                with patch.object(Path, "replace", replace_or_deny):
-                    self.assertEqual(build(["--dist"]), 1)
-                self.assertEqual((archive.read_bytes(), checksum.read_bytes()), original)
+        def deny_exchange(staging, output):
+            self.assertEqual(output, self.dist)
+            self.assertEqual((archive.read_bytes(), checksum.read_bytes()), original)
+            digest = hashlib.sha256((staging / ARCHIVE).read_bytes()).hexdigest()
+            self.assertEqual((staging / "SHA256SUMS").read_bytes(),
+                             f"{digest}  {ARCHIVE}\n".encode("ascii"))
+            raise PermissionError("injected exchange failure")
+
+        with patch.dict(build.__globals__, _exchange=deny_exchange):
+            self.assertEqual(build(["--dist"]), 1)
+        self.assertEqual((archive.read_bytes(), checksum.read_bytes()), original)
+        self.assertEqual(list(self.root.glob(".build-*")), [])
+
+    def test_changed_distribution_publishes_complete_generation(self):
+        archive = self.make_dist()
+        checksum = self.dist / "SHA256SUMS"
+        old = archive.read_bytes(), checksum.read_bytes()
+        with (self.root / SKILL / "SKILL.md").open("ab") as source:
+            source.write(b"\nNew release\n")
+        result = self.run_build("--dist")
+        if sys.platform == "linux":
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertNotEqual(archive.read_bytes(), old[0])
+            digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+            self.assertEqual(checksum.read_bytes(), f"{digest}  {ARCHIVE}\n".encode("ascii"))
+        else:
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual((archive.read_bytes(), checksum.read_bytes()), old)
+        self.assertEqual(list(self.root.glob(".build-*")), [])
 
     def test_missing_required_file(self):
         (self.root / SKILL / "references/manifest.schema.json").unlink()
