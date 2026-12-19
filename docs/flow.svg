@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="MirroredRelease compares paths, sizes, digests and permission bits across two staged snapshots and lists differences" font-family="Consolas,monospace" fill="#112f2a">
+<style>.pair{animation:pair 7s ease-in-out infinite}@keyframes pair{50%{transform:translateX(9px)}}@media (prefers-reduced-motion: reduce){.pair{animation:none}}</style>
+<rect width="1200" height="420" fill="#eff8ed"/>
+<text x="56" y="79" font-size="40" font-weight="bold" letter-spacing="-2">MirroredRelease</text>
+<path stroke="#4c6b5c" d="M56 108h1088M56 374h1088"/>
+<path fill="#07564c" d="M58 153h86v72H58zm112 0h86v72h-86z"/>
+<path stroke="#4c6b5c" stroke-dasharray="5 5" d="M157 137v105m403-105v105m390-105v105"/>
+<g class="pair" fill="#07564c"><path d="M457 153h83v12h-83zm0 30h83v12h-83zm0 30h83v12h-83zM580 153h83v12h-83zm0 30h83v12h-83zm0 30h83v12h-83z"/></g>
+<path fill="#8b3c20" d="M850 180h80v18h-80zm158 0h42v18h-42zm-22-5h8v28h-8z"/>
+<path stroke="#07564c" stroke-width="3" fill="none" d="M314 189h85l-15-14m15 14-15 14m330-14h85l-15-14m15 14-15 14"/>
+<g font-size="27" font-weight="bold"><text x="56" y="291">Staged snapshots</text><text x="454" y="291">Compare files</text><text x="848" y="291">Difference index</text></g>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="21"><text x="56" y="338">Choose a reference</text><text x="454" y="338">Path, size, digest, mode</text><text x="848" y="338">Inspect differing paths</text></g></svg>

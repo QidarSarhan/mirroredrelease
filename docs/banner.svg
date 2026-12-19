@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="MirroredRelease compares staged release copies. Synthetic comparison with a differing digest." font-family="Consolas,Courier New,monospace" fill="#112f2a">
+<defs>
+<linearGradient id="left"><stop stop-color="#d2e8d8"/><stop offset="1" stop-color="#fcfffa"/></linearGradient>
+<linearGradient id="right"><stop stop-color="#fcfffa"/><stop offset="1" stop-color="#d2e8d8"/></linearGradient>
+<style>.a,.b{animation:pair 7s cubic-bezier(.4,0,.2,1) infinite}.b{animation-name:mirror}@keyframes pair{50%{transform:translateX(-10px)}}@keyframes mirror{50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.a,.b{animation:none}}</style>
+</defs>
+<rect width="1280" height="640" fill="#eff8ed"/>
+<g transform="translate(266 66) scale(2.5)"><path fill="#07564c" d="M2 5h12v4H6v5h7v4H6v5h8v4H2zm28 0H18v4h8v5h-4v4h4v5h-8v4h12z"/><path fill="#8b3c20" d="M17 14h3v4h-3z"/></g>
+<text x="368" y="133" font-size="78" font-weight="bold" letter-spacing="-4">MirroredRelease</text>
+<g text-anchor="middle"><text x="640" y="201" font-size="30">See where staged copies differ.</text>
+<path d="M640 240v286" stroke="#4c6b5c" stroke-width="3" stroke-dasharray="5 8"/>
+<path fill="#aec9ba" opacity=".5" d="M130 302l470-31v253l-470 20zM1150 302l-470-31v253l470 20z"/>
+<g class="a"><path fill="#07564c" d="M115 277l486-23v255l-486 18z"/><path fill="url(#left)" stroke="#07564c" stroke-width="2" d="M115 277l471-26v245l-471 17z"/>
+<text x="350" y="318" font-size="24">Reference</text><path fill="#07564c" d="M168 346h360v16H168zm0 37h360v16H168zm0 37h360v16H168zm0 37h360v16H168z"/></g>
+<g class="b"><path fill="#07564c" d="M1165 277l-486-23v255l486 18z"/><path fill="url(#right)" stroke="#07564c" stroke-width="2" d="M1165 277l-471-26v245l471 17z"/>
+<text x="930" y="318" font-size="24">Compared</text><path fill="#07564c" d="M752 346h360v16H752zm0 37h360v16H752zm0 74h360v16H752z"/><path fill="#8b3c20" d="M834 420h278v16H834zm-26-6h11v28h-11z"/></g>
+<text x="640" y="578" fill="#8b3c20" font-size="22">Synthetic comparison · Digest differs</text></g></svg>

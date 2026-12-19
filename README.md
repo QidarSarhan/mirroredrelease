@@ -1,5 +1,7 @@
 # MirroredRelease
 
+<p align="center"><img src="docs/banner.svg" alt="MirroredRelease banner"></p>
+
 **Status** · v0.1.0, first public release.
 
 MirroredRelease compares staged release directories or a staged directory and a supplied manifest by path, size, SHA-256 digest and POSIX permission bits.

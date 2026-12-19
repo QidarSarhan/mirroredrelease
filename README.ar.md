@@ -1,5 +1,7 @@
 # MirroredRelease
 
+<p align="center"><img src="docs/banner.svg" alt="MirroredRelease banner"></p>
+
 [English](README.md) · الإصدار العام الأول `v0.1.0` · ترخيص Apache-2.0
 
 تقارن الأداة بين مجلدين محليين لملفات الإصدار، أو بين مجلد وملف بيان. تشمل المقارنة المسار النسبي والحجم وبصمة SHA-256 وأذونات POSIX. يتطلب التشغيل نظام Linux مع Python 3.11 وإمكانية قراءة معرّفات نقاط التركيب.
