@@ -4,6 +4,14 @@
 
 **Status** · v0.1.0, first public release.
 
+## Quick install
+
+```bash
+npx skills add QidarSarhan/mirroredrelease
+```
+
+[![skills.sh](https://skills.sh/b/QidarSarhan/mirroredrelease)](https://skills.sh/QidarSarhan/mirroredrelease)
+
 MirroredRelease compares staged release directories or a staged directory and a supplied manifest by path, size, SHA-256 digest and POSIX permission bits.
 
 Run `python3 -I skills/mirroredrelease/scripts/mirroredrelease.py` on Linux with Python 3.11. The runtime needs Linux mount IDs. [CLI and format contract](skills/mirroredrelease/references/input-format.md) · [Limits](skills/mirroredrelease/references/limits.md)
