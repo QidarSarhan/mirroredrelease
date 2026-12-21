@@ -1,6 +1,6 @@
 ---
 name: mirroredrelease
-description: Compare staged release snapshots by path, size, SHA-256 and POSIX permissions.
+description: Compare staged release snapshots by path, size, SHA-256 and POSIX permissions. Use when checking that a mirrored or staged release matches its source, or reviewing differences between two release directories.
 ---
 
 # MirroredRelease
