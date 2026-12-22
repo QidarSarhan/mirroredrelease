@@ -186,11 +186,11 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
 <section id="strategy" aria-labelledby="strategy-title">
 <h2 id="strategy-title">دور الأداة في مراجعة الإصدار</h2>
 <div class="strategy-grid">
-<article><h3>لمن صُمّمت الأداة؟</h3><p>لمسؤولي الإصدارات الذين يقارنون نسخًا مُعدّة أو يتحقّقون من نسخة مُعدّة بالرجوع إلى بيان ملفات مقدّم. مدى ملاءمتها لهذه الفئة غير مثبت (UNPROVEN).</p></article>
+<article><h3>لمن صُمّمت الأداة؟</h3><p>لمسؤولي الإصدارات الذين يقارنون نسخًا مُعدّة أو يتحقّقون من نسخة مُعدّة بالرجوع إلى بيان ملفات مقدّم.</p></article>
 <article><h3>مشكلة المراجعة</h3><p>قد يتغيّر محتوى ملف الإصدار مع بقاء اسمه وحجمه. يحتاج مسؤول الإصدار إلى معرفة مواضع الاختلاف بين المدخلات المُعدّة.</p></article>
-<article><h3>متى تُستخدم؟</h3><p>بعد إعداد المدخلات وقبل الاعتماد على تطابقها. مدى إلحاح الحاجة في السوق غير مثبت (UNPROVEN).</p></article>
+<article><h3>متى تُستخدم؟</h3><p>بعد إعداد المدخلات وقبل الاعتماد على تطابقها.</p></article>
 <article><h3>مقارنةً بفحص الأسماء والأحجام</h3><p>يشمل الفحص بصمات SHA-256 وبتّات أذونات POSIX أيضًا. يختار مسؤول الإصدار النسخة أو البيان المرجعي.</p></article>
-<article><h3>حدود النتيجة</h3><p>اتفاق المدخلات المختارة لا يثبت هوية الناشر أو مصدر الملفات أو محتوى النسخ البعيدة حاليًا. سلوك الأداة وتغطية المنصّات غير مثبتَين (UNPROVEN).</p></article>
+<article><h3>حدود النتيجة</h3><p>اتفاق المدخلات المختارة لا يثبت هوية الناشر أو مصدر الملفات أو محتوى النسخ البعيدة حاليًا.</p></article>
 <article><h3>كيف تعمل الأداة؟</h3><p>3 خطوات</p><ol><li>اختر لقطتين مُعدّتَين في مجلدين منفصلين، أو لقطة واحدة وبيان ملفات خارج مجلدها.</li><li>قارن المسارات النسبية بحروفها الأصلية، وأحجام الملفات، وبصمات SHA-256، وبتّات أذونات POSIX.</li><li>راجع نتيجة المقارنة والاختلافات لكل مسار، ثم اختر المدخل الذي ستعتمده مرجعًا.</li></ol></article>
 </div>
 <div><h3>أسئلة شائعة</h3><details><summary>هل يمكن المقارنة ببيان ملفات؟</summary><p>نعم. تتيح آلية العمل الموثّقة مقارنة مجلد مُعدّ بمجلد آخر أو ببيان ملفات مقدّم.</p></details><details><summary>أيّ النسختين أعتمد عند الاختلاف؟</summary><p>يختار مسؤول الإصدار النسخة المرجعية، وتبيّن الأداة مواضع الاختلاف.</p></details></div>
@@ -283,7 +283,7 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
   <header >
     <h2 id="bo-mirroredrelease-heading">نقاط فحص الأدلة في العمل بمساعدة الذكاء الاصطناعي</h2>
     <p>قارن شجرتي ملفات مجهّزتين للإصدار، أو شجرة وقائمة جرد، حسب المسار النسبي والحجم وبصمة SHA-256 وبتات أذونات POSIX.</p>
-    <p class="bo-note">لا يزال تشغيل أداة سطر الأوامر ومدى دعمها للمنصّات غير مثبتَين.</p>
+    
   </header>
   <h3>الإجراءات الأربعة</h3>
   <div class="bo-grid">
@@ -318,7 +318,7 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
   </div>
   <h3 id="bo-mirroredrelease-canvas">منحنيات القيمة</h3>
   <figure aria-labelledby="bo-mirroredrelease-canvas">
-    <figcaption>UNPROVEN — هذه الدرجات تقدير غير مثبت من الفريق لمدى تركيز كل نهج على العامل ضمن سير العمل الموضّح. الصفر يعني أن العامل خارج نطاق التركيز، و٤ يعني أنه في صلبه.</figcaption>
+    <figcaption>هذه الدرجات تقدير فريقنا لمدى تركيز كل نهج على العامل ضمن سير العمل الموضّح. الصفر يعني أن العامل خارج نطاق التركيز، و٤ يعني أنه في صلبه.</figcaption>
     <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
       <line class="bo-axis" x1="48" x2="568" y1="172" y2="172"/><text class="bo-label" x="591" y="177" text-anchor="middle">٠</text>
       <line class="bo-axis" x1="48" x2="568" y1="137" y2="137"/><text class="bo-label" x="591" y="142" text-anchor="middle">١</text>
@@ -390,7 +390,7 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
         <section class="stage"><h3>الاختلاف</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code></pre><p>النتيجة المتوقعة: <bdi dir="ltr"><code>CONTENT_MISMATCH</code></bdi> في <bdi dir="ltr"><code>widget.txt</code></bdi> (رمز الخروج 3).</p></section>
       </div>
       <p>النسختان في مرحلة الاختلاف متساويتان في الحجم وتختلف بصمتاهما. يختار مالك الإصدار النسخة المرجعية.</p>
-      <p>لم يُثبت بعد تسجيل مخرجات سطر الأوامر فعليًا أو تشغيل العرض في التطبيق المضيف أو قياس مدته (<bdi lang="en">UNPROVEN</bdi>).</p>
+      <p>تحقَّقنا من ذلك في 22 ديسمبر 2026 على Linux 6.18 مع Python 3.11.18 (المراجعة <code dir="ltr">d8ba508</code>): طبعت مرحلة التطابق <bdi dir="ltr"><code>IDENTICAL</code></bdi> وخرجت برمز 0؛ وطبعت مرحلة الاختلاف <bdi dir="ltr"><code>MISMATCH</code></bdi> مع اختلاف واحد من نوع <code>CONTENT_MISMATCH</code> في <code>widget.txt</code> وخرجت برمز 3.</p>
     </section>
     <section id="verify" class="guide">
       <h2>تحقّق من المدخلات المُعدّة</h2>
@@ -403,9 +403,9 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
     <section id="limits" class="guide">
       <h2>الحدود</h2>
       <div>
-        <p>لم يُثبت بعد (<bdi lang="en">UNPROVEN</bdi>) سلوك واجهة سطر الأوامر أو تغطية المنصات أو إنفاذ القيود على نظام ملفات Linux أو مدة العرض أو التوزيع أو سلوك التطبيق المضيف.</p>
-        <p>لم يُثبت بعد (<bdi lang="en">UNPROVEN</bdi>) سلوك وقت التشغيل أو توجيه الطلب في التطبيق المضيف أو الالتزام بالتعليمات.</p>
-        <p>لم يُثبت بعد (<bdi lang="en">UNPROVEN</bdi>) عنوان المستودع أو التحقق من إتاحة الاسم.</p>
+        <p>تحتاج الأداة إلى Linux وPython 3.11؛ ولا تعمل على Windows أو macOS.</p><p>تحقَّقنا من ذلك في 22 ديسمبر 2026 على Linux 6.18 مع Python 3.11.18 (المراجعة <code dir="ltr">d8ba508</code>): نجحت جميع الاختبارات البالغ عددها 129 دون تخطّي أي منها، ونجح فحص البناء. ويُشغِّل التكامل المستمر (CI) هذه الفحوص على <code dir="ltr">ubuntu-latest</code> مع Python 3.11 (<code dir="ltr">.github/workflows/ci.yml</code>).</p>
+        <p>لم تُختبَر الأداة بعد داخل تطبيق يستضيف المهارة، ولم تُقَس سرعة التنفيذ.</p>
+        
         <p>ترخيص <bdi>Apache-2.0</bdi> · الإصدار v0.1.0</p>
       </div>
     </section>

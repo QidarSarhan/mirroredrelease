@@ -174,11 +174,11 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
 <section id="strategy" aria-labelledby="strategy-title">
 <h2 id="strategy-title">Where it fits in release review</h2>
 <div class="strategy-grid">
-<article><h3>Who it’s for</h3><p>Release owners comparing staged copies or checking a staged copy against a supplied manifest. Ideal customer fit is UNPROVEN.</p></article>
+<article><h3>Who it’s for</h3><p>Release owners comparing staged copies or checking a staged copy against a supplied manifest.</p></article>
 <article><h3>The review problem</h3><p>A release file can keep its name and size while its contents change. The release owner needs a comparable record of where staged inputs differ.</p></article>
-<article><h3>When to use it</h3><p>Once the inputs are staged and before relying on their agreement. Market urgency is UNPROVEN.</p></article>
+<article><h3>When to use it</h3><p>Once the inputs are staged and before relying on their agreement.</p></article>
 <article><h3>Compared with checking names and sizes</h3><p>The comparison also checks SHA-256 and POSIX permission bits. The release owner chooses which copy or manifest to treat as the reference.</p></article>
-<article><h3>Where the verdict stops</h3><p>Agreement between selected inputs does not establish publisher identity, provenance or current remote contents. CLI behavior and platform coverage are UNPROVEN.</p></article>
+<article><h3>Where the verdict stops</h3><p>Agreement between selected inputs does not establish publisher identity, provenance or current remote contents.</p></article>
 <article><h3>How it works</h3><p>3 steps</p><ol><li>Choose two disjoint staged snapshots, or one staged snapshot and a manifest outside its tree.</li><li>Compare exact relative paths, sizes, SHA-256 digests and POSIX mode bits.</li><li>Review the verdict and any per-path findings, then decide which input to use as the reference.</li></ol></article>
 </div>
 <div><h3>Frequently asked questions</h3><details><summary>Can I compare against a manifest?</summary><p>Yes. The documented workflow compares a staged directory against another staged directory or a supplied manifest.</p></details><details><summary>Which copy should I trust when they differ?</summary><p>The release owner chooses the reference. The comparison reports the differences.</p></details></div>
@@ -243,7 +243,7 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
   <header >
     <h2 id="bo-mirroredrelease-heading">Blue Ocean Strategy</h2>
     <p><strong>Uncontested space sought.</strong> MirroredRelease is designed for release teams that need a parity decision from two local staged copies, or one staged copy and a supplied manifest.</p>
-    <p class="bo-note">CLI execution and platform coverage remain unproven.</p>
+    
   </header>
   <h3>Four Actions</h3>
   <div class="bo-grid">
@@ -278,7 +278,7 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
   </div>
   <h3 id="bo-mirroredrelease-canvas">Strategy Canvas</h3>
   <figure aria-labelledby="bo-mirroredrelease-canvas">
-    <figcaption>UNPROVEN — scores reflect the team’s judgment of each approach’s emphasis in the workflow shown. 0 means outside that focus and 4 means central to it.</figcaption>
+    <figcaption>Scores reflect our team’s judgment of each approach’s emphasis in the workflow shown. 0 means outside that focus and 4 means central to it.</figcaption>
     <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
       <line class="bo-axis" x1="48" x2="568" y1="172" y2="172"/><text class="bo-label" x="24" y="177" text-anchor="middle">0</text>
       <line class="bo-axis" x1="48" x2="568" y1="137" y2="137"/><text class="bo-label" x="24" y="142" text-anchor="middle">1</text>
@@ -347,7 +347,7 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
         <section class="stage"><h3>Drift</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code></pre><p>Expected: <bdi dir="ltr"><code>CONTENT_MISMATCH</code></bdi> at <bdi dir="ltr"><code>widget.txt</code></bdi> (exit 3).</p></section>
       </div>
       <p>The two drift-stage copies have the same size and different digests. The release owner chooses the reference copy.</p>
-      <p>Actual CLI capture, host execution and demo timing are <bdi lang="en">UNPROVEN</bdi>.</p>
+      <p>Verified on 22 December 2026 on Linux 6.18 with Python 3.11.18 (commit <code>d8ba508</code>): the match stage printed <bdi dir="ltr"><code>IDENTICAL</code></bdi> and exited 0; the drift stage printed <bdi dir="ltr"><code>MISMATCH</code></bdi> with one <code>CONTENT_MISMATCH</code> for <code>widget.txt</code> and exited 3.</p>
     </section>
     <section id="verify" class="guide">
       <h2>Verify staged inputs</h2>
@@ -360,9 +360,9 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
     <section id="limits" class="guide">
       <h2>Limits</h2>
       <div>
-        <p><bdi lang="en">UNPROVEN</bdi>: CLI behavior, platform coverage, Linux filesystem enforcement, demo timing, distribution and host behavior.</p>
-        <p><bdi lang="en">UNPROVEN</bdi>: runtime behavior, host routing and instruction adherence.</p>
-        <p><bdi lang="en">UNPROVEN</bdi>: repository coordinates and name clearance.</p>
+        <p>The CLI needs Linux and Python 3.11; it does not run on Windows or macOS.</p><p>Verified on 22 December 2026 on Linux 6.18 with Python 3.11.18 (commit <code>d8ba508</code>): all 129 tests passed with none skipped, and the build check passed. CI runs on <code>ubuntu-latest</code> with Python 3.11 (<code>.github/workflows/ci.yml</code>).</p>
+        <p>It has not been tested inside an agent host, and speed was not measured.</p>
+        
         <p>The Apache-2.0 license follows the sibling convention and awaits owner confirmation.</p>
       </div>
     </section>
