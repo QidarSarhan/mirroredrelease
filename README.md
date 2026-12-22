@@ -4,6 +4,8 @@
 
 **Status** · v0.1.0, first public release.
 
+**Check that the copy you're about to publish matches the original.** MirroredRelease compares two local release folders, or a folder and a manifest, and lists the files that differ. It runs on Linux with Python 3.11.
+
 ## Quick install
 
 ```bash
