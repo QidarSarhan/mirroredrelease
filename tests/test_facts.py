@@ -56,8 +56,8 @@ class DocumentationFacts(unittest.TestCase):
 
     def test_documented_hyphen_operand_syntax(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        for syntax in ("--root=ROOT", "--mirror-a=A", "--mirror-b=B",
-                       "--manifest=FILE", "-- RELDIR"):
+        for syntax in ("--root=release", "--mirror-a=stage", "--mirror-b=mirror",
+                       "--manifest=manifest.json", "-- stage"):
             self.assertIn(syntax, skill)
 
     def test_windows_coverage_inventory(self):
