@@ -291,14 +291,14 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
       <h4>Eliminate</h4>
       <ul>
         <li>Keep remote fetching outside the comparison by using staged local inputs.</li>
-        <li>Omit raw artifacts, digests, and manifest contents from the default skill response.</li>
+        <li>By default, the skill leaves raw files, digests and manifest contents out of its reply.</li>
       </ul>
     </div>
     <div class="bo-card">
       <h4>Reduce</h4>
       <ul>
         <li>Use one selected workspace and two disjoint staged directories for a directory comparison.</li>
-        <li>Summarize mismatches by finding type and relative path.</li>
+        <li>The summary identifies each mismatch by type and relative path.</li>
       </ul>
     </div>
     <div class="bo-card">
@@ -312,11 +312,11 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
       <h4>Create</h4>
       <ul>
         <li>Use a supplied manifest as the comparison input for one staged directory.</li>
-        <li>Return a structured JSON verdict and keep the verdict open on scan errors.</li>
+        <li>Request JSON output to see the verdict. If the scan fails, the result remains undecided.</li>
       </ul>
     </div>
   </div>
-  <h3 id="bo-mirroredrelease-canvas">Strategy Canvas</h3>
+  <h3 id="bo-mirroredrelease-canvas">How the approaches compare</h3>
   <figure aria-labelledby="bo-mirroredrelease-canvas">
     <figcaption>Scores reflect our team’s judgment of each approach’s emphasis in the workflow shown. 0 means outside that focus and 4 means central to it.</figcaption>
     <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
@@ -370,13 +370,13 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
   <h3>Where this gate fits</h3>
   <p>The release owner selects the reference tree. The next check uses the selected artifact bytes and independently supplied claim evidence. <a href="#works-with">See the file handoff</a>.</p>
   
-  <h3>Three Strategy Tests</h3>
+  <h3>How to read the verdict</h3>
   <dl>
-    <dt>Focus</dt>
-    <dd>Parity for the staged release inputs the owner selects.</dd>
-    <dt>Divergence</dt>
-    <dd>Evaluate paths, sizes, digests, and permission bits in a single parity verdict.</dd>
-    <dt>Compelling tagline</dt>
+    <dt>Scope</dt>
+    <dd>The check covers the staged inputs the release owner selects.</dd>
+    <dt>Comparison criteria</dt>
+    <dd>One verdict combines the checks for paths, sizes, digests and permission bits.</dd>
+    <dt>Before promotion</dt>
     <dd>Check that the staged copies agree before promotion.</dd>
   </dl>
   <p class="bo-note"><strong>Who is not served.</strong> Teams that need to establish which mirror is authoritative must choose their reference separately.</p>
@@ -384,7 +384,7 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
 
     <section id="demo" class="demo" aria-labelledby="demo-title">
       <h2 id="demo-title">Synthetic demo</h2>
-      <p>Run from the product root.</p>
+      <p>On Linux with Python 3.11, run both commands from the repository root.</p>
       <div class="stages">
         <section class="stage"><h3>Match</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage match</code></pre><p>Expected: <bdi dir="ltr"><code>IDENTICAL</code></bdi> (exit 0).</p></section>
         <section class="stage"><h3>Drift</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code></pre><p>Expected: <bdi dir="ltr"><code>CONTENT_MISMATCH</code></bdi> at <bdi dir="ltr"><code>widget.txt</code></bdi> (exit 3).</p></section>
@@ -414,7 +414,7 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
     <div class="community-header">
       <span class="community-kicker">Get Involved</span>
       <h2 id="community-heading" class="community-title">Join Our Community</h2>
-      <p class="community-subtitle">Project discussion links will be confirmed with the repository owner. In the meantime, try the synthetic cases and note the expected and observed verdicts.</p>
+      <p class="community-subtitle">Try the match and drift examples. Compare each verdict with the expected result.</p>
     </div>
 
     <div class="community-grid">

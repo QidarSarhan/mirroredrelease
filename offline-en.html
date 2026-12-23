@@ -241,8 +241,8 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
 #blue-ocean .bo-note { margin-block-start: .6rem; }
 </style>
   <header >
-    <h2 id="bo-mirroredrelease-heading">Blue Ocean Strategy</h2>
-    <p><strong>Uncontested space sought.</strong> MirroredRelease is designed for release teams that need a parity decision from two local staged copies, or one staged copy and a supplied manifest.</p>
+    <h2 id="bo-mirroredrelease-heading">Comparing release copies</h2>
+    <p><strong>When to use this check.</strong> MirroredRelease is designed for release teams that need a parity decision from two local staged copies, or one staged copy and a supplied manifest.</p>
     
   </header>
   <h3>Four Actions</h3>
@@ -251,14 +251,14 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
       <h4>Eliminate</h4>
       <ul>
         <li>Keep remote fetching outside the comparison by using staged local inputs.</li>
-        <li>Omit raw artifacts, digests, and manifest contents from the default skill response.</li>
+        <li>By default, the skill leaves raw files, digests and manifest contents out of its reply.</li>
       </ul>
     </div>
     <div class="bo-card">
       <h4>Reduce</h4>
       <ul>
         <li>Use one selected workspace and two disjoint staged directories for a directory comparison.</li>
-        <li>Summarize mismatches by finding type and relative path.</li>
+        <li>The summary identifies each mismatch by type and relative path.</li>
       </ul>
     </div>
     <div class="bo-card">
@@ -272,11 +272,11 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
       <h4>Create</h4>
       <ul>
         <li>Use a supplied manifest as the comparison input for one staged directory.</li>
-        <li>Return a structured JSON verdict and keep the verdict open on scan errors.</li>
+        <li>Request JSON output to see the verdict. If the scan fails, the result remains undecided.</li>
       </ul>
     </div>
   </div>
-  <h3 id="bo-mirroredrelease-canvas">Strategy Canvas</h3>
+  <h3 id="bo-mirroredrelease-canvas">How the approaches compare</h3>
   <figure aria-labelledby="bo-mirroredrelease-canvas">
     <figcaption>Scores reflect our team’s judgment of each approach’s emphasis in the workflow shown. 0 means outside that focus and 4 means central to it.</figcaption>
     <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
@@ -327,13 +327,13 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
       </table>
     </details>
   </figure>
-  <h3>Three Strategy Tests</h3>
+  <h3>How to read the verdict</h3>
   <dl>
-    <dt>Focus</dt>
-    <dd>Parity for the staged release inputs the owner selects.</dd>
-    <dt>Divergence</dt>
-    <dd>Evaluate paths, sizes, digests, and permission bits in a single parity verdict.</dd>
-    <dt>Compelling tagline</dt>
+    <dt>Scope</dt>
+    <dd>The check covers the staged inputs the release owner selects.</dd>
+    <dt>Comparison criteria</dt>
+    <dd>One verdict combines the checks for paths, sizes, digests and permission bits.</dd>
+    <dt>Before promotion</dt>
     <dd>Check that the staged copies agree before promotion.</dd>
   </dl>
   <p class="bo-note"><strong>Who is not served.</strong> Teams that need to establish which mirror is authoritative must choose their reference separately.</p>
@@ -341,7 +341,7 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
 
     <section id="demo" class="demo" aria-labelledby="demo-title">
       <h2 id="demo-title">Synthetic demo</h2>
-      <p>Run from the product root.</p>
+      <p>On Linux with Python 3.11, run both commands from the repository root.</p>
       <div class="stages">
         <section class="stage"><h3>Match</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage match</code></pre><p>Expected: <bdi dir="ltr"><code>IDENTICAL</code></bdi> (exit 0).</p></section>
         <section class="stage"><h3>Drift</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code></pre><p>Expected: <bdi dir="ltr"><code>CONTENT_MISMATCH</code></bdi> at <bdi dir="ltr"><code>widget.txt</code></bdi> (exit 3).</p></section>
@@ -363,7 +363,7 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
         <p>The CLI needs Linux and Python 3.11; it does not run on Windows or macOS.</p><p>Verified on 22 December 2026 on Linux 6.18 with Python 3.11.18 (commit <code>d8ba508</code>): all 129 tests passed with none skipped, and the build check passed. CI runs on <code>ubuntu-latest</code> with Python 3.11 (<code>.github/workflows/ci.yml</code>).</p>
         <p>It has not been tested inside an agent host, and speed was not measured.</p>
         
-        <p>The Apache-2.0 license follows the sibling convention and awaits owner confirmation.</p>
+        <p>MirroredRelease is licensed under Apache-2.0.</p>
       </div>
     </section>
 

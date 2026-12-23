@@ -291,14 +291,14 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
       <h4>الاستبعاد</h4>
       <ul>
         <li>استبعد تنزيل الملفات من المقارنة باستخدام مدخلات محلّية مُعدّة مسبقًا.</li>
-        <li>استبعد ملفات الإصدار الخام وبصماتها ومحتوى القائمة المرجعية من الردّ الافتراضي للمهارة.</li>
+        <li>لا يتضمّن ردّ المهارة افتراضيًا ملفات الإصدار الأصلية أو بصماتها أو محتوى قائمة الملفات.</li>
       </ul>
     </div>
     <div class="bo-card">
       <h4>التقليص</h4>
       <ul>
         <li>احصر مقارنة المجلدات في مساحة عمل يختارها المستخدم ومجلدين منفصلين.</li>
-        <li>اختصر تقرير الاختلافات في نوع كل اختلاف ومساره النسبي.</li>
+        <li>يبيّن الملخّص نوع كل اختلاف ومساره النسبي.</li>
       </ul>
     </div>
     <div class="bo-card">
@@ -312,11 +312,11 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
       <h4>الابتكار</h4>
       <ul>
         <li>قارِن مجلدًا معدًّا للنشر بقائمة ملفات مرجعية مقدّمة.</li>
-        <li>قدّم نتيجة منظّمة بصيغة JSON واترك الحكم معلّقًا إذا تعذّر إكمال الفحص.</li>
+        <li>اطلب النتيجة بصيغة JSON. إذا تعذّر إكمال الفحص، فلا يمكن الجزم بتطابق النسختين.</li>
       </ul>
     </div>
   </div>
-  <h3 id="bo-mirroredrelease-canvas">منحنيات القيمة</h3>
+  <h3 id="bo-mirroredrelease-canvas">مقارنة الطريقتين</h3>
   <figure aria-labelledby="bo-mirroredrelease-canvas">
     <figcaption>هذه الدرجات تقدير فريقنا لمدى تركيز كل نهج على العامل ضمن سير العمل الموضّح. الصفر يعني أن العامل خارج نطاق التركيز، و٤ يعني أنه في صلبه.</figcaption>
     <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
@@ -370,13 +370,13 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
   <h3>دور المنتج في مسار العمل</h3>
   <p>يختار مسؤول الإصدار الشجرة المرجعية. ويستخدم الفحص التالي محتوى الملف المختار وأدلة الادعاء المقدّمة بشكل مستقل. <a href="#works-with">راجع خطوات تمرير الملفات</a>.</p>
   
-  <h3>اختبارات الاستراتيجية الثلاثة</h3>
+  <h3>كيف تقرأ نتيجة الفحص؟</h3>
   <dl>
-    <dt>التركيز</dt>
-    <dd>التركيز على تطابق مدخلات الإصدار التي يختارها المسؤول عنه.</dd>
-    <dt>التمايز</dt>
-    <dd>اجمع المسارات والأحجام والبصمات وبتّات الأذونات في نتيجة تطابق واحدة.</dd>
-    <dt>عبارة موجزة وجذّابة</dt>
+    <dt>نطاق الفحص</dt>
+    <dd>يشمل الفحص مدخلات الإصدار التي يختارها المسؤول عنه.</dd>
+    <dt>معايير التطابق</dt>
+    <dd>تجمع النتيجة بين مقارنة المسارات والأحجام والبصمات وبتّات الأذونات.</dd>
+    <dt>قبل اعتماد الإصدار</dt>
     <dd>تحقّق من تطابق النسخ المُعدّة قبل اعتماد الإصدار للمرحلة التالية.</dd>
   </dl>
   <p class="bo-note"><strong>لمن لا يناسب هذا النهج.</strong> على الفرق التي تحتاج إلى معرفة المرآة المعتمدة أن تحدّد المرجع في خطوة منفصلة.</p>
@@ -384,7 +384,7 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
 
     <section id="demo" class="demo" aria-labelledby="demo-title">
       <h2 id="demo-title">عرض تجريبي ببيانات وهمية</h2>
-      <p>شغّل الأمرين من المجلد الجذر للمنتج.</p>
+      <p>على نظام Linux، شغّل الأمرين من المجلد الرئيسي للمستودع باستخدام Python 3.11.</p>
       <div class="stages">
         <section class="stage"><h3>التطابق</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage match</code></pre><p>النتيجة المتوقعة: <bdi dir="ltr"><code>IDENTICAL</code></bdi> (رمز الخروج 0).</p></section>
         <section class="stage"><h3>الاختلاف</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code></pre><p>النتيجة المتوقعة: <bdi dir="ltr"><code>CONTENT_MISMATCH</code></bdi> في <bdi dir="ltr"><code>widget.txt</code></bdi> (رمز الخروج 3).</p></section>
@@ -414,7 +414,7 @@ fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px
     <div class="community-header">
       <span class="community-kicker">انضم إلينا</span>
       <h2 id="community-heading" class="community-title">مجتمع المشروع</h2>
-      <p class="community-subtitle">ستُعتمد روابط النقاش بعد تأكيد المستودع مع مالكه. في هذه الأثناء، جرّب الحالات التجريبية وسجّل النتيجة المتوقّعة وما ظهر لك.</p>
+      <p class="community-subtitle">جرّب مثالَي التطابق والاختلاف، وقارن النتيجة التي تظهر لك في كلّ منهما بالنتيجة المتوقّعة.</p>
     </div>
 
     <div class="community-grid">
