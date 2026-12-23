@@ -2,480 +2,72 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MirroredRelease — قارن لقطات الإصدار المُعدّة</title>
 <meta name="description" content="قارن مجلدات الإصدار المُعدّة، أو مجلدًا مُعدًّا وقائمة ملفات مقدَّمة، حسب المسار والحجم وبصمة SHA-256 وبتّات أذونات POSIX.">
-
-
-
-
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MirroredRelease — قارن لقطات الإصدار المُعدّة">
 <meta property="og:description" content="قارن مجلدات الإصدار المُعدّة، أو مجلدًا مُعدًّا وقائمة ملفات مقدَّمة، حسب المسار والحجم وبصمة SHA-256 وبتّات أذونات POSIX.">
-
-
-<meta property="og:image:alt" content="MirroredRelease">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-
-
-
-
-
-<style>:root{color-scheme:light dark;--paper:#EFF8ED;--ink:#112F2A;--primary:#07564C;--accent:#8B3C20;--success:#21643C;--error:#932932;--line:#4C6B5C;--shadow:inset 0 -2px 0 #436356;--type-display:ui-monospace, Consolas, 'Courier New', monospace;--type-body:'Segoe UI', Arial, sans-serif;--type-arabic:Tahoma, 'Segoe UI', Arial, sans-serif;--type-data:ui-monospace, Consolas, 'Courier New', monospace;--type-displayWeight:700;--type-displayTracking:-0.065em;--type-displayNumerals:tabular-nums lining-nums;--type-dataNumerals:tabular-nums lining-nums;--surface:2px;--control:2px;--ease:cubic-bezier(.4,0,.2,1);--reveal:linear;--hero-duration:920ms;--interaction:160ms}
-@media(prefers-color-scheme:dark){:root{--paper:#112C28;--ink:#E5FAEC;--primary:#8BE5D0;--accent:#FFC083;--success:#A7E9B0;--error:#FFADAD;--line:#A0C2B2;--shadow:none}}
-
-*{box-sizing:border-box} [hidden]{display:none!important}
-html{background:var(--paper);color:var(--ink)} body{margin:0;font:1rem/1.55 var(--type-body);overflow-wrap:anywhere}
-a{color:var(--primary);text-underline-offset:.2em} :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.wrap, .site-footer{width:min(100% - 2rem,72rem);margin-inline:auto}.skip{position:absolute;inset-inline-start:1rem;top:-8rem;background:var(--paper);z-index:2}.skip:focus{top:1rem}
-.mast{border-block-end:1px solid var(--line)}.mast nav,.links,.actions,.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}.mast nav{justify-content:space-between;padding-block:.75rem}.brand img{display:block}
-.links a,.button,button,select,summary{min-block-size:44px}.links a,.button,button,summary{padding:.55rem .8rem}
-.button,button, input:not([type=checkbox]):not([type=radio]),select,textarea{font:inherit;border:1px solid var(--primary);border-radius:var(--control);background:var(--paper);color:var(--primary)}
-.button,button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;text-decoration:none}
-.primary,button[aria-pressed=true]{background:var(--primary);color:var(--paper)} summary{cursor:pointer;font-weight:700;color:var(--primary)}
-h1,h2,h3{font-family:var(--type-display);font-weight:var(--type-displayWeight);letter-spacing:var(--type-displayTracking);font-variant-numeric:var(--type-displayNumerals);line-height:1.13}
-h1{font-size:clamp(2.4rem,5.9vw,5.15rem);margin:.15em 0}h2{font-size:clamp(1.65rem,3vw,2.55rem);margin-block:0 .65em}
-:lang(ar) :is(h1,h2,h3),html[lang=ar] body{font-family:var(--type-arabic);letter-spacing:normal;line-height:1.5}
-code,pre,[data-value]{font-family:var(--type-data);font-variant-numeric:var(--type-dataNumerals);unicode-bidi:isolate}code,[data-value]{direction:ltr}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid var(--primary);padding:.7rem;margin-block:.5rem;text-align:start}
-.hero{padding-block:clamp(1.75rem,5vw,4rem);border-block-end:2px solid var(--primary)}.hero>*{min-width:0}
-.lead{font-size:1.15rem;max-width:55ch}.stage{margin:0;border-block:2px solid var(--line)}.stage svg text{font-family:var(--type-body)} :lang(ar) .stage svg text{font-family:var(--type-arabic);direction:ltr} .stage svg{display:block;width:100%;height:auto}.guide{fill:none;stroke:var(--line);stroke-width:2}
-.hero-replay{margin-block:.5rem}
-.content>section{margin-block:clamp(2rem,5vw,4rem);scroll-margin-block-start:1rem}
-.strategy-grid,.stages,.pair,.review-scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
-article,.review-box,.board,.pair>div,.scope-key{border:1px solid var(--line);padding:1rem;border-radius:var(--surface);box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:.5rem;border:1px solid var(--line);text-align:start;vertical-align:top}caption{text-align:start;padding:.5rem 0}
-mark{background:none;color:var(--error);text-decoration:underline;text-decoration-thickness:.15em;text-underline-offset:.13em}
-[data-difference]{outline:2px solid var(--accent);outline-offset:-3px;color:var(--accent)}
-fieldset{margin:1rem 0;padding:1rem;min-inline-size:0;border:1px solid var(--line)}
-fieldset label,.practice label{display:block;padding:.35rem 0}input,select,textarea{max-inline-size:100%;min-block-size:44px}input[type=checkbox],input[type=radio]{min-block-size:0;accent-color:var(--primary)}
-.practice{margin-block:1.2rem}.practice input{display:block;width:min(100%,30rem)}.practice pre{min-block-size:4rem}
-.site-footer{border-block-start:1px solid var(--line);font-size:.9rem;padding-block:1rem 2rem}.site-footer small{display:block}
-.sr,.mkf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#blue-ocean{--blue-ocean-ink:var(--ink);--blue-ocean-surface:var(--paper);outline:1px solid var(--line)}
-#blue-ocean .bo-card{--bo-line:var(--line);--bo-tint:var(--paper);border-radius:var(--surface);box-shadow:var(--shadow)}
-#blue-ocean .bo-primary{color:var(--primary)} #blue-ocean .bo-axis{--bo-line:var(--line)} #blue-ocean .bo-label{font-family:var(--type-body)}
-.arcade{padding-block:2rem}.arcade h1{font-size:clamp(2.3rem,6vw,4.5rem)}.clock{font-variant-numeric:tabular-nums}.board{margin-block:1rem}.board legend{font-weight:700}.board label{display:flex;align-items:center;min-height:44px;gap:.5rem}.board select{display:block;width:100%}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-replay{display:none}}
-.hero{text-align:center}.hero .lead,.hero .stage,.hero table{margin-inline:auto}.hero .stage,.hero table{max-width:48rem}.hero .actions{justify-content:center;margin-block:1rem}.hero table th,.hero table td{width:33.333%}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.pair>div+div{border-inline-start:2px dashed var(--line)}.strategy-grid article{border-block-end:3px solid var(--primary)}
-.stage.playing .left{animation:left .56s var(--ease) both}.stage.playing .right{animation:right .56s var(--ease) both}.stage.playing .short{transform-origin:308px 202px;animation:shorten .3s var(--ease) .56s both}.stage.playing .difference{animation:resolve .24s var(--reveal) calc(var(--hero-duration) - .24s) both}@keyframes left{0%,28.5%{transform:translateX(-28px)}to{transform:none}}@keyframes right{0%,28.5%{transform:translateX(28px)}to{transform:none}}@keyframes shorten{from{transform:scaleX(1.517)}to{transform:none}}@keyframes resolve{from{opacity:0}to{opacity:1}}</style><style>@media(prefers-color-scheme:dark){.brand img{background:#EFF8ED}}</style><link rel="canonical" href="https://qidarsarhan.github.io/mirroredrelease/ar/">
+<link rel="canonical" href="https://qidarsarhan.github.io/mirroredrelease/ar/">
 <meta property="og:url" content="https://qidarsarhan.github.io/mirroredrelease/ar/">
 <link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/mirroredrelease/">
 <link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/mirroredrelease/ar/">
 <link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/mirroredrelease/">
-<meta property="og:image" content="https://qidarsarhan.github.io/mirroredrelease/social-card.svg">
+<meta property="og:image" content="https://qidarsarhan.github.io/mirroredrelease/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://qidarsarhan.github.io/mirroredrelease/social-card.svg">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/mirroredrelease/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مقارنة نسختين من widget.txt في MirroredRelease. تميّز الأعمدة الصفراء بتات البصمة المختلفة.">
+<link rel="stylesheet" href="../site.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
-<header class="mast">
-  <nav class="wrap" aria-label="التنقّل الرئيسي">
-    <a class="brand" href="#top"><img src="../wordmark.svg" alt="MirroredRelease"></a>
-    <div class="links"><a href="#try">جرّب المثال في المتصفح</a><a href="#strategy">آلية العمل</a><a href="#limits">الحدود</a><a href="../index.html" lang="en" hreflang="en" dir="ltr">English</a></div>
-  </nav>
+<main id="main"><section class="hero" aria-labelledby="scene-title">
+
+<header>
+ <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#fff" d="M2 11h5V6H2zM10 11h5V2h-5zM18 11h6V7h-6z"/><path fill="#e2ff3d" d="M2 15h5v5H2zM10 15h5v5h-5zM18 15h6v4h-6z"/></svg><span dir="ltr">MirroredRelease</span></div>
+ <nav><a href="#how">كيف تعمل</a><a href="#install">التثبيت</a><a href="https://github.com/QidarSarhan/mirroredrelease">GitHub</a><a href="../index.html" id="lang" lang="en" hreflang="en">English</a><details class="menu"><summary aria-label="التنقل"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M0 4h22M0 13h22"/></svg></summary><div><a href="#how">كيف تعمل</a><a href="#install">التثبيت</a><a href="https://github.com/QidarSarhan/mirroredrelease">GitHub</a></div></details></nav>
 </header>
-<main id="main" tabindex="-1" class="wrap">
-  <header class="hero">
-    <div>
-      <p class="eyebrow"><bdi>0.1.0</bdi></p>
-      <h1>قارن لقطات الإصدار المُعدّة</h1>
-      <p class="lead">قارن مجلدات الإصدار المُعدّة، أو مجلدًا مُعدًّا وقائمة ملفات مقدَّمة، حسب المسار والحجم وبصمة <bdi>SHA-256</bdi> وبتّات أذونات <bdi>POSIX</bdi>.</p>
-      <div class="actions"><a class="button primary" href="#try">افتح العرض في المتصفّح</a><a class="button" href="#verify">اقرأ خطوات سطر الأوامر</a></div><p>أنت تختار المرجع.</p></div><div class="table-scroll" tabindex="0" role="region" aria-labelledby="hero-comparison"><table><caption id="hero-comparison"><code>widget.txt</code> · نسختان تجريبيتان</caption><thead><tr><th scope="col">الحقل</th><th scope="col">المرجع</th><th scope="col">المقارنة</th></tr></thead><tbody><tr ><th scope="row">المسار</th><td><code>widget.txt</code></td><td><code>widget.txt</code></td></tr><tr ><th scope="row">البايتات</th><td><code>10</code></td><td><code>10</code></td></tr><tr ><th scope="row">SHA-256</th><td><code>872e06e8…</code></td><td data-difference><code>985be304…</code> · بصمة مختلفة</td></tr><tr ><th scope="row">أذونات POSIX</th><td><code>0644</code></td><td><code>0644</code></td></tr></tbody></table></div><div><figure class="stage"><svg viewBox="0 0 540 330" role="img" aria-labelledby="scene-title"><title id="scene-title">تصطف نسختان، وتختلف البصمة في النسخة المقارَنة.</title><path class="guide" stroke-dasharray="4 8" d="M270 45v247"/><g class="left"><text x="56" y="84" fill="var(--ink)" font-size="16">المرجع</text><path fill="var(--primary)" d="M56 109h176v15H56zm0 43h176v15H56zm0 43h176v15H56zm0 43h176v15H56z"/></g><g class="right"><text x="308" y="84" fill="var(--ink)" font-size="16">المقارنة</text><path fill="var(--primary)" d="M308 109h176v15H308zm0 43h176v15H308zm0 86h176v15H308z"/><path class="short" fill="var(--primary)" d="M308 195h116v15H308z"/><g class="difference" fill="var(--accent)"><path d="M430 195h10v15h-10z"/><text x="308" y="287" font-size="16">بصمة مختلفة</text></g></g></svg></figure><button type="button" class="hero-replay" hidden>أعد عرض الرسم</button></div>
-  </header>
-<aside id="works-with" aria-labelledby="works-with-title" style="border-block:1px solid currentColor;padding-block:.65rem;margin-block:1rem">
-  <h2 id="works-with-title">مسار العمل مع <bdi>AttestWright</bdi></h2>
-  <p>للتحقّق من ادعاء إصدار، قدّم الملف المجهّز المختار، ومستند Markdown الذي يتضمّن الادعاء المحدّد وغلاف DSSE المضمّن، والمفتاح العام.</p>
-</aside>
-  <div class="content">
-<section id="try" aria-labelledby="try-title"><h2 id="try-title">الحجم نفسه، لكن المحتوى مختلف.</h2><p>شرح تجريبي · النتائج المتوقّعة</p><p>اختر عيّنة وقارن الأدلة ثم اقرأ التفسير.</p><div class="controls" id="sample-controls" hidden><button type="button" data-sample="0" aria-pressed="false">تطابق</button><button type="button" data-sample="1" aria-pressed="true">اختلاف</button></div><div class="table-scroll" tabindex="0" role="region" aria-labelledby="fixture-comparison"><table><caption id="fixture-comparison"><code>widget.txt</code> · نسختان تجريبيتان</caption><thead><tr><th scope="col">الحقل</th><th scope="col">المرجع</th><th scope="col">المقارنة</th></tr></thead><tbody><tr ><th scope="row">المسار</th><td><code>widget.txt</code></td><td><code>widget.txt</code></td></tr><tr ><th scope="row">البايتات</th><td><code>10</code></td><td><code>10</code></td></tr><tr id="digest-row" data-difference><th scope="row">SHA-256</th><td><code>872e06e8e20fd73de257ef4c26da5c96800294ff0b0e5f9dd4cce99df58bd3bf</code></td><td><code><span id="candidate">985be304c6366240219b52285f15170f87468a5fe114c8b0c98ebe6021327a48</span></code></td></tr><tr ><th scope="row">أذونات POSIX</th><td><code>0644</code></td><td><code>0644</code></td></tr></tbody></table></div><p id="fixture-status" role="status"><bdi dir="ltr">CONTENT_MISMATCH · widget.txt · 3</bdi> · تكشف البصمتان المختلفتان عن اختلاف المحتوى رغم تساوي الحجم. افحص الملف واختر مرجعك.</p><noscript><p><bdi dir="ltr">IDENTICAL · 0</bdi> · تتطابق حقول العيّنة الأربعة.</p></noscript><p>يعرض المتصفّح بيانات العيّنة. وتقرأ أداة سطر الأوامر المدخلات المجهّزة وتقارنها. اختر المرجع الذي تريد استخدامه.</p><details id="discovery"><summary>أي حقل يكشف الاختلاف؟</summary><div class="controls"><button type="button" data-guess="0">المسار النسبي</button><button type="button" data-guess="1">الحجم بالبايت</button><button type="button" data-guess="2">SHA-256</button><button type="button" data-guess="3">أذونات POSIX</button><button type="button" data-guess="4">اعرض الإجابة</button></div><p id="answer" role="status"></p></details><section class="practice"><h3>قائمة المراجعة</h3><fieldset id="review-checks"><legend>عناصر المراجعة</legend><label><input type="checkbox"> المسار النسبي</label><label><input type="checkbox"> الحجم بالبايت</label><label><input type="checkbox"> SHA-256</label><label><input type="checkbox"> أذونات POSIX</label><label><input type="checkbox"> تحديد المرجع</label></fieldset><div id="practice-controls" hidden><p>يحفظ زر الحفظ اختياراتك في القائمة. تبقى تفاصيل التدريب في هذه الصفحة إلى أن تصدّرها.</p><label>اسم ملف خيالي<input id="practice-name" maxlength="120" dir="auto"></label><label>نص المرجع<input id="practice-a" maxlength="120" dir="auto"></label><label>النص المقارن<input id="practice-b" maxlength="120" dir="auto"></label><label><input id="practice-details" type="checkbox"> أضف تفاصيل التدريب</label><h4>معاينة البطاقة النصّية</h4><pre id="practice-preview" dir="auto"></pre><div class="controls"><button type="button" id="practice-save">احفظ على هذا الجهاز</button><button type="button" id="practice-delete">احذف قائمة المراجعة المحفوظة</button><button type="button" id="practice-export">نزّل البطاقة النصّية</button></div><p id="practice-status" role="status"></p></div><script>(function practiceClient(config) {
-  const byId = id => document.getElementById(id);
-  const key = (config.proof ? 'attestwright' : 'mirroredrelease')+'-review-v5';
-  const checks = [...byId('review-checks').querySelectorAll('input')];
-  const controls = byId('practice-controls');
-  const preview = byId('practice-preview');
-  const status = byId('practice-status');
-  const get = id => byId('practice-'+id);
-  let revision = 0;
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (Array.isArray(saved)) checks.forEach((box,i)=> { box.checked = saved[i] === true; });
-  } catch {}
-  async function describe(value) {
-    const bytes = new TextEncoder().encode(value);
-    try {
-      const digest = await crypto.subtle.digest('SHA-256',bytes);
-      return bytes.length+' '+config.bytes+' · '+Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
-    } catch {
-      return bytes.length+' '+config.bytes+' · '+config.unavailable;
-    }
-  }
-  async function render() {
-    const latest = ++revision;
-    const lines = [config.label,...checks.map((box,i)=>(box.checked?'[x] ':'[ ] ')+config.fields[i])];
-    get('export').disabled = true;
-    if (get('details').checked) {
-      lines.push(get('name').value);
-      if (config.proof) lines.push(get('a').value);
-      else lines.push(...await Promise.all([describe(get('a').value),describe(get('b').value)]));
-    }
-    if (latest !== revision) return;
-    preview.textContent = lines.join('\n');
-    get('export').disabled = false;
-  }
-  controls.addEventListener('input',render);
-  checks.forEach(box=>box.addEventListener('change',render));
-  get('save').addEventListener('click',()=>{
-    try {
-      localStorage.setItem(key,JSON.stringify(checks.map(box=>box.checked)));
-      status.textContent = config.saved;
-    } catch { status.textContent = config.error; }
-  });
-  get('delete').addEventListener('click',()=>{
-    try {
-      localStorage.removeItem(key);
-      checks.forEach(box=>{ box.checked = false; });
-      render();
-      status.textContent = config.deleted;
-    } catch { status.textContent = config.error; }
-  });
-  get('export').addEventListener('click',()=>{
-    const url = URL.createObjectURL(new Blob([preview.textContent],{type:'text/plain;charset=utf-8'}));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'practice-card.txt';
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  });
-  controls.hidden = false;
-  render();
-})({"proof":false,"label":"عيّنة تدريبية","fields":["المسار النسبي","الحجم بالبايت","SHA-256","أذونات POSIX","تحديد المرجع"],"saved":"حُفظت القائمة.","deleted":"حُذفت القائمة المحفوظة.","error":"التخزين المحلي غير متاح.","bytes":"بايتات UTF-8","unavailable":"بصمة SHA-256 غير متاحة في سياق المتصفّح هذا."});</script></section><script>(function labClient(config) {
-  const byId = id => document.getElementById(id);
-  const controls = byId('sample-controls');
-  const choices = [...controls.querySelectorAll('button')];
-  const candidate = byId('candidate');
-  const answer = byId('answer');
-  let current = 1;
-  function render(index) {
-    current = index;
-    choices.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
-    candidate.textContent = config.digests[index];
-    if (config.proof) {
-      const field = document.createElement(index ? 'mark' : 'span');
-      field.textContent = index ? 'complete coverage' : 'no failures';
-      byId('claim').replaceChildren('The synthetic test report shows ',field,'.');
-    } else {
-      byId('digest-row').toggleAttribute('data-difference',Boolean(index));
-      if (index) candidate.append(' · ',config.different);
-      answer.textContent = '';
-    }
-    const result = document.createElement('bdi');
-    result.dir = 'ltr';
-    result.textContent = config.verdicts[index];
-    byId('fixture-status').replaceChildren(result,' · '+config.notes[index]);
-  }
-  choices.forEach((button,i) => button.addEventListener('click',() => render(i)));
-  document.querySelectorAll('[data-guess]').forEach(button => button.addEventListener('click',() => {
-    answer.textContent = current ? config.answer : config.showDrift;
-  }));
-  render(0);
-  controls.hidden = false;
-})({"proof":false,"digests":["872e06e8e20fd73de257ef4c26da5c96800294ff0b0e5f9dd4cce99df58bd3bf","985be304c6366240219b52285f15170f87468a5fe114c8b0c98ebe6021327a48"],"verdicts":["IDENTICAL · 0","CONTENT_MISMATCH · widget.txt · 3"],"notes":["تتطابق حقول العيّنة الأربعة.","تكشف البصمتان المختلفتان عن اختلاف المحتوى رغم تساوي الحجم. افحص الملف واختر مرجعك."],"answer":"الاختلاف في بصمة SHA-256. قد يتساوى الحجم رغم اختلاف المحتوى.","showDrift":"اختر الاختلاف لمقارنة الملف المعدّل.","different":"مختلفتان"});</script></section>
-<section id="strategy" aria-labelledby="strategy-title">
-<h2 id="strategy-title">دور الأداة في مراجعة الإصدار</h2>
-<div class="strategy-grid">
-<article><h3>لمن صُمّمت الأداة؟</h3><p>لمسؤولي الإصدارات الذين يقارنون نسخًا مُعدّة أو يتحقّقون من نسخة مُعدّة بالرجوع إلى بيان ملفات مقدّم.</p></article>
-<article><h3>مشكلة المراجعة</h3><p>قد يتغيّر محتوى ملف الإصدار مع بقاء اسمه وحجمه. يحتاج مسؤول الإصدار إلى معرفة مواضع الاختلاف بين المدخلات المُعدّة.</p></article>
-<article><h3>متى تُستخدم؟</h3><p>بعد إعداد المدخلات وقبل الاعتماد على تطابقها.</p></article>
-<article><h3>مقارنةً بفحص الأسماء والأحجام</h3><p>يشمل الفحص بصمات SHA-256 وبتّات أذونات POSIX أيضًا. يختار مسؤول الإصدار النسخة أو البيان المرجعي.</p></article>
-<article><h3>حدود النتيجة</h3><p>اتفاق المدخلات المختارة لا يثبت هوية الناشر أو مصدر الملفات أو محتوى النسخ البعيدة حاليًا.</p></article>
-<article><h3>كيف تعمل الأداة؟</h3><p>3 خطوات</p><ol><li>اختر لقطتين مُعدّتَين في مجلدين منفصلين، أو لقطة واحدة وبيان ملفات خارج مجلدها.</li><li>قارن المسارات النسبية بحروفها الأصلية، وأحجام الملفات، وبصمات SHA-256، وبتّات أذونات POSIX.</li><li>راجع نتيجة المقارنة والاختلافات لكل مسار، ثم اختر المدخل الذي ستعتمده مرجعًا.</li></ol></article>
-</div>
-<div><h3>أسئلة شائعة</h3><details><summary>هل يمكن المقارنة ببيان ملفات؟</summary><p>نعم. تتيح آلية العمل الموثّقة مقارنة مجلد مُعدّ بمجلد آخر أو ببيان ملفات مقدّم.</p></details><details><summary>أيّ النسختين أعتمد عند الاختلاف؟</summary><p>يختار مسؤول الإصدار النسخة المرجعية، وتبيّن الأداة مواضع الاختلاف.</p></details></div>
+<div class="copy" id="hero-comparison"><h1 id="scene-title">الاسم نفسه والحجم نفسه، والملف مختلف.</h1><p>تقارن MirroredRelease بين مجلدي الإصدار بالمسار والحجم وبصمة SHA-256، وتحدد الملف الذي تغيّر قبل أن تنشر.</p></div>
+<canvas id="c" aria-hidden="true"></canvas>
+<section id="try" class="bench" aria-label="مقارنة مباشرة">
+ <div class="side"><h2><b>الأصل</b><span id="sa">10 بايت</span></h2><output class="text">widget-v1</output><div class="hash" id="ha">872e06e8e20fd73de257ef4c26da5c96800294ff0b0e5f9dd4cce99df58bd3bf</div></div>
+ <div class="side"><h2><label for="b">النسخة، جرّب تعديلها</label><span id="sb">10 بايت</span></h2><input class="text" id="b" aria-describedby="lf" value="widget-v2" maxlength="24" spellcheck="false" autocomplete="off"><div class="hash" id="hb">985be304c6366240219b52285f15170f87468a5fe114c8b0c98ebe6021327a48</div></div>
+ <div class="verdict bad" id="v"><h2><span>النتيجة</span><code>widget.txt</code></h2><strong id="vt" aria-live="polite">مختلفان</strong><p id="vp">139 بتاً من 256 في البصمة لا تتطابق.</p><div class="acts"><button id="same" type="button">أعد الأصل</button><button id="diff" type="button">غيّر بايتاً واحداً</button></div></div>
 </section>
-<section id="blue-ocean" lang="ar" dir="rtl" aria-labelledby="bo-mirroredrelease-heading">
-  <style>
-#blue-ocean {
-  --bo-ink: var(--blue-ocean-ink, CanvasText);
-  --bo-line: color-mix(in srgb, var(--bo-ink) 65%, transparent);
-  --bo-tint: color-mix(in srgb, var(--accent, #8067d9) 10%, Canvas);
-  max-inline-size: 72rem;
-  margin-inline: auto;
-  padding: clamp(1rem, 4vw, 3rem);
-  color: var(--bo-ink);
-  background: var(--blue-ocean-surface, Canvas);
-  text-align: start;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-#blue-ocean :is(h2, h3, h4, p, figure, dl) { margin: 0; }
-#blue-ocean h3 { margin-block: 1.5rem .65rem; }
-#blue-ocean .bo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: .75rem;
-}
-#blue-ocean .bo-card {
-  padding: 1rem;
-  border: 1px solid var(--bo-line);
-  border-inline-start: .25rem solid var(--accent, #8067d9);
-  border-radius: .65rem;
-  background: var(--bo-tint);
-}
-#blue-ocean .bo-card ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
-#blue-ocean svg { display: block; inline-size: 100%; max-inline-size: 45rem; margin-block: .65rem; }
-#blue-ocean .bo-axis { stroke: var(--bo-line); }
-#blue-ocean .bo-label { fill: currentColor; font: 15px system-ui, sans-serif; }
-#blue-ocean .bo-series {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#blue-ocean .bo-primary { stroke-width: 3.5; }
-#blue-ocean .bo-dash { stroke-dasharray: 9 6; }
-#blue-ocean .bo-dot { stroke-dasharray: 1 6; }
-#blue-ocean .bo-key { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; }
-#blue-ocean .bo-key li { display: flex; align-items: center; gap: .45rem; }
-#blue-ocean .bo-key-sample { inline-size: 2rem; flex: none; border-block-start: 3px solid currentColor; }
-#blue-ocean .bo-key-sample.bo-dash { border-block-start-style: dashed; }
-#blue-ocean .bo-key-sample.bo-dot { border-block-start-style: dotted; }
-#blue-ocean .bo-factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .25rem 1.75rem; padding-inline-start: 1.75rem; }
-#blue-ocean table { border-collapse: collapse; inline-size: 100%; table-layout: fixed; }
-#blue-ocean caption { text-align: start; padding-block: .65rem; }
-#blue-ocean :is(th, td) { border: 1px solid var(--bo-line); padding: .4rem; text-align: start; vertical-align: top; }
-#blue-ocean summary { cursor: pointer; }
-#blue-ocean dt { font-weight: 700; }
-#blue-ocean dd { margin: 0 0 .55rem; }
-#blue-ocean .bo-note { margin-block-start: .6rem; }
-
-img, svg { max-inline-size: 100%; }
-pre, .table-scroll { max-inline-size: 100%; overflow-x: auto; }
-a[href], button, .button, select {
-  min-inline-size: 40px;
-  min-block-size: 44px;
-  max-inline-size: 100%;
-}
-a[href] { display: inline-flex; align-items: center; }
-.skip { max-inline-size: calc(100% - 2rem); }
-
-/* Keep intrinsic content sizes within the available inline space. */
-.mast nav > *, .links > *, .actions > *, .controls > *,
-:is(.strategy-grid, .stages, .pair, .review-scope, .bo-grid, .bo-key, .bo-factors) > * {
-  min-inline-size: 0;
-  max-inline-size: 100%;
-}
-.brand img { inline-size: 12rem; block-size: auto; }
-.card-icon svg { display: block; inline-size: 1.5rem; block-size: auto; }
-td, th, code { overflow-wrap: anywhere; }
-.hero .table-scroll { max-inline-size: 48rem; margin-inline: auto; }
-.skip { padding-inline: .65rem; }
-fieldset label, .practice label:has(input[type=checkbox]) { min-block-size: 44px; }
-
-@media (max-width: 36rem) {
-  .pair { grid-template-columns: minmax(0, 1fr); }
-  .pair > div + div { border-inline-start: 1px solid var(--line); border-block-start: 2px dashed var(--line); }
-}
-</style>
-  <header >
-    <h2 id="bo-mirroredrelease-heading">نقاط فحص الأدلة في العمل بمساعدة الذكاء الاصطناعي</h2>
-    <p>قارن شجرتي ملفات مجهّزتين للإصدار، أو شجرة وقائمة جرد، حسب المسار النسبي والحجم وبصمة SHA-256 وبتات أذونات POSIX.</p>
-    
-  </header>
-  <h3>الإجراءات الأربعة</h3>
-  <div class="bo-grid">
-    <div class="bo-card">
-      <h4>الاستبعاد</h4>
-      <ul>
-        <li>استبعد تنزيل الملفات من المقارنة باستخدام مدخلات محلّية مُعدّة مسبقًا.</li>
-        <li>لا يتضمّن ردّ المهارة افتراضيًا ملفات الإصدار الأصلية أو بصماتها أو محتوى قائمة الملفات.</li>
-      </ul>
-    </div>
-    <div class="bo-card">
-      <h4>التقليص</h4>
-      <ul>
-        <li>احصر مقارنة المجلدات في مساحة عمل يختارها المستخدم ومجلدين منفصلين.</li>
-        <li>يبيّن الملخّص نوع كل اختلاف ومساره النسبي.</li>
-      </ul>
-    </div>
-    <div class="bo-card">
-      <h4>التعزيز</h4>
-      <ul>
-        <li>قارن بصمات SHA-256 إلى جانب أحجام الملفات.</li>
-        <li>أدرج المسارات النسبية وبتّات أذونات POSIX ضمن فحص التطابق.</li>
-      </ul>
-    </div>
-    <div class="bo-card">
-      <h4>الابتكار</h4>
-      <ul>
-        <li>قارِن مجلدًا معدًّا للنشر بقائمة ملفات مرجعية مقدّمة.</li>
-        <li>اطلب النتيجة بصيغة JSON. إذا تعذّر إكمال الفحص، فلا يمكن الجزم بتطابق النسختين.</li>
-      </ul>
-    </div>
-  </div>
-  <h3 id="bo-mirroredrelease-canvas">مقارنة الطريقتين</h3>
-  <figure aria-labelledby="bo-mirroredrelease-canvas">
-    <figcaption>هذه الدرجات تقدير فريقنا لمدى تركيز كل نهج على العامل ضمن سير العمل الموضّح. الصفر يعني أن العامل خارج نطاق التركيز، و٤ يعني أنه في صلبه.</figcaption>
-    <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
-      <line class="bo-axis" x1="48" x2="568" y1="172" y2="172"/><text class="bo-label" x="591" y="177" text-anchor="middle">٠</text>
-      <line class="bo-axis" x1="48" x2="568" y1="137" y2="137"/><text class="bo-label" x="591" y="142" text-anchor="middle">١</text>
-      <line class="bo-axis" x1="48" x2="568" y1="102" y2="102"/><text class="bo-label" x="591" y="107" text-anchor="middle">٢</text>
-      <line class="bo-axis" x1="48" x2="568" y1="67" y2="67"/><text class="bo-label" x="591" y="72" text-anchor="middle">٣</text>
-      <line class="bo-axis" x1="48" x2="568" y1="32" y2="32"/><text class="bo-label" x="591" y="37" text-anchor="middle">٤</text>
-      <polyline class="bo-series bo-dot" points="568,32 481,172 395,137 308,172 221,172 135,172 48,137"/>
-      <polyline class="bo-series bo-dash" points="568,137 481,32 395,137 308,172 221,32 135,32 48,137"/>
-      <polyline class="bo-series bo-primary" points="568,32 481,32 395,32 308,32 221,32 135,137 48,32"/>
-      <text class="bo-label" x="568" y="200" text-anchor="middle">١</text>
-      <text class="bo-label" x="481" y="200" text-anchor="middle">٢</text>
-      <text class="bo-label" x="395" y="200" text-anchor="middle">٣</text>
-      <text class="bo-label" x="308" y="200" text-anchor="middle">٤</text>
-      <text class="bo-label" x="221" y="200" text-anchor="middle">٥</text>
-      <text class="bo-label" x="135" y="200" text-anchor="middle">٦</text>
-      <text class="bo-label" x="48" y="200" text-anchor="middle">٧</text>
-    </svg>
-    <ul class="bo-key" aria-hidden="true">
-      <li><span class="bo-key-sample bo-primary"></span><bdi>MirroredRelease</bdi></li>
-      <li><span class="bo-key-sample bo-dash"></span><bdi>فحص البصمات باستخدام GNU sha256sum</bdi></li>
-      <li><span class="bo-key-sample bo-dot"></span><bdi>المقارنة التكرارية باستخدام diff</bdi></li>
-    </ul>
-    <ol class="bo-factors" aria-hidden="true" style="list-style-type: arabic-indic">
-      <li>المقارنة بين مجلّدين</li>
-      <li>مقارنة بصمات SHA-256</li>
-      <li>مقارنة أحجام الملفات</li>
-      <li>مقارنة أذونات POSIX</li>
-      <li>التحقّق بقائمة بصمات أو ملفات</li>
-      <li>حساب البصمات كخطوة مستقلة</li>
-      <li>نتيجة تطابق منظّمة</li>
-    </ol>
-    <details>
-      <summary>عرض درجات المقارنة في جدول</summary>
-      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="strategy-scores"><table>
-        <caption id="strategy-scores">درجات تقديرية غير مثبتة من ٠ إلى ٤</caption>
-        <thead><tr><th scope="col">عامل المقارنة</th><th scope="col"><bdi>MirroredRelease</bdi></th><th scope="col"><bdi>فحص البصمات باستخدام GNU sha256sum</bdi></th><th scope="col"><bdi>المقارنة التكرارية باستخدام diff</bdi></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">١. المقارنة بين مجلّدين</th><td>٤</td><td>١</td><td>٤</td></tr>
-          <tr><th scope="row">٢. مقارنة بصمات SHA-256</th><td>٤</td><td>٤</td><td>٠</td></tr>
-          <tr><th scope="row">٣. مقارنة أحجام الملفات</th><td>٤</td><td>١</td><td>١</td></tr>
-          <tr><th scope="row">٤. مقارنة أذونات POSIX</th><td>٤</td><td>٠</td><td>٠</td></tr>
-          <tr><th scope="row">٥. التحقّق بقائمة بصمات أو ملفات</th><td>٤</td><td>٤</td><td>٠</td></tr>
-          <tr><th scope="row">٦. حساب البصمات كخطوة مستقلة</th><td>١</td><td>٤</td><td>٠</td></tr>
-          <tr><th scope="row">٧. نتيجة تطابق منظّمة</th><td>٤</td><td>١</td><td>١</td></tr>
-        </tbody>
-      </table></div>
-    </details>
-  </figure>
-  <h3>دور المنتج في مسار العمل</h3>
-  <p>يختار مسؤول الإصدار الشجرة المرجعية. ويستخدم الفحص التالي محتوى الملف المختار وأدلة الادعاء المقدّمة بشكل مستقل. <a href="#works-with">راجع خطوات تمرير الملفات</a>.</p>
-  
-  <h3>كيف تقرأ نتيجة الفحص؟</h3>
-  <dl>
-    <dt>نطاق الفحص</dt>
-    <dd>يشمل الفحص مدخلات الإصدار التي يختارها المسؤول عنه.</dd>
-    <dt>معايير التطابق</dt>
-    <dd>تجمع النتيجة بين مقارنة المسارات والأحجام والبصمات وبتّات الأذونات.</dd>
-    <dt>قبل اعتماد الإصدار</dt>
-    <dd>تحقّق من تطابق النسخ المُعدّة قبل اعتماد الإصدار للمرحلة التالية.</dd>
-  </dl>
-  <p class="bo-note"><strong>لمن لا يناسب هذا النهج.</strong> على الفرق التي تحتاج إلى معرفة المرآة المعتمدة أن تحدّد المرجع في خطوة منفصلة.</p>
 </section>
-
-    <section id="demo" class="demo" aria-labelledby="demo-title">
-      <h2 id="demo-title">عرض تجريبي ببيانات وهمية</h2>
-      <p>على نظام Linux، شغّل الأمرين من المجلد الرئيسي للمستودع باستخدام Python 3.11.</p>
-      <div class="stages">
-        <section class="stage"><h3>التطابق</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage match</code></pre><p>النتيجة المتوقعة: <bdi dir="ltr"><code>IDENTICAL</code></bdi> (رمز الخروج 0).</p></section>
-        <section class="stage"><h3>الاختلاف</h3><pre dir="ltr" lang="en"><code>python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code></pre><p>النتيجة المتوقعة: <bdi dir="ltr"><code>CONTENT_MISMATCH</code></bdi> في <bdi dir="ltr"><code>widget.txt</code></bdi> (رمز الخروج 3).</p></section>
-      </div>
-      <p>النسختان في مرحلة الاختلاف متساويتان في الحجم وتختلف بصمتاهما. يختار مالك الإصدار النسخة المرجعية.</p>
-      <p>تحقَّقنا من ذلك في 22 ديسمبر 2026 على Linux 6.18 مع Python 3.11.18 (المراجعة <code dir="ltr">d8ba508</code>): طبعت مرحلة التطابق <bdi dir="ltr"><code>IDENTICAL</code></bdi> وخرجت برمز 0؛ وطبعت مرحلة الاختلاف <bdi dir="ltr"><code>MISMATCH</code></bdi> مع اختلاف واحد من نوع <code>CONTENT_MISMATCH</code> في <code>widget.txt</code> وخرجت برمز 3.</p>
-    </section>
-    <section id="verify" class="guide">
-      <h2>تحقّق من المدخلات المُعدّة</h2>
-      <div>
-        <p>استخدم هذه المهارة عند طلبها صراحةً. تستهدف المهارة Python 3.11 على Linux. يُشغَّل أمر التحقّق بالنسبة إلى مجلد المهارة المثبّتة.</p>
-        <pre dir="ltr" lang="en"><code>python3 -I scripts/mirroredrelease.py verify --root=ROOT --mirror-a=A --mirror-b=B --output json</code></pre>
-        <p>لمقارنة مجلد بقائمة ملفات، استبدل <bdi dir="ltr"><code>--mirror-b=B</code></bdi> بـ <bdi dir="ltr"><code>--manifest=FILE</code></bdi>. استخدم مجلدات منفصلة، وأبقِ قائمة الملفات خارج المجلد المفحوص، واعمل على لقطات ثابتة أو في مساحة عمل لا تُجرى فيها عمليات كتابة متزامنة.</p>
-      </div>
-    </section>
-    <section id="limits" class="guide">
-      <h2>الحدود</h2>
-      <div>
-        <p>تحتاج الأداة إلى Linux وPython 3.11؛ ولا تعمل على Windows أو macOS.</p><p>تحقَّقنا من ذلك في 22 ديسمبر 2026 على Linux 6.18 مع Python 3.11.18 (المراجعة <code dir="ltr">d8ba508</code>): نجحت جميع الاختبارات البالغ عددها 129 دون تخطّي أي منها، ونجح فحص البناء. ويُشغِّل التكامل المستمر (CI) هذه الفحوص على <code dir="ltr">ubuntu-latest</code> مع Python 3.11 (<code dir="ltr">.github/workflows/ci.yml</code>).</p>
-        <p>لم تُختبَر الأداة بعد داخل تطبيق يستضيف المهارة، ولم تُقَس سرعة التنفيذ.</p>
-        
-        <p>ترخيص <bdi>Apache-2.0</bdi> · الإصدار v0.1.0</p>
-      </div>
-    </section>
-<section id="arcade"><h2>فحص الفروق</h2><p>قارن النسختين المجهّزتين حسب ترتيب الحقول وحدّد الاختلاف الأسبق.</p><a class="button" href="play/index.html">افتح جولة التدريب</a></section>
-<section id="community" aria-labelledby="community-heading">
-    <div class="community-header">
-      <span class="community-kicker">انضم إلينا</span>
-      <h2 id="community-heading" class="community-title">مجتمع المشروع</h2>
-      <p class="community-subtitle">جرّب مثالَي التطابق والاختلاف، وقارن النتيجة التي تظهر لك في كلّ منهما بالنتيجة المتوقّعة.</p>
-    </div>
-
-    <div class="community-grid">
-      <!-- البطاقة الأولى: المساهمة -->
-      <article class="community-card" aria-labelledby="contribute-title">
-        <div class="card-head">
-          <div class="card-title-row">
-            <div class="card-icon contribute" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="18" r="3"></circle>
-                <circle cx="6" cy="6" r="3"></circle>
-                <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
-                <line x1="6" y1="9" x2="6" y2="21"></line>
-              </svg>
-            </div>
-            <h3 id="contribute-title" class="card-title">المساهمة</h3>
-          </div>
-          <p class="card-summary">إذا لاحظت اختلافًا، سجّل اسم العيّنة التجريبية التي اخترتها والنتيجة التي ظهرت.</p>
-        </div>
-
-        <ul class="community-links"><li><a class="community-link-btn" href="#try">جرّب المثال في المتصفح</a></li><li><a class="community-link-btn" href="play/index.html">العب الجولة التدريبية</a></li></ul>
-      </article>
-
-      <!-- البطاقة الثانية: الدعم -->
-      </div>
-  </section>
-</div>
+<section class="paper block" id="how"><div class="inner" id="strategy">
+<div class="intro" id="works-with"><h2 id="strategy-title">كيف تعمل</h2>
+<p id="lf">يمثّل كل عمود بتًّا من بصمة الأصل، ويمثّل انعكاسه البتّ المقابل في النسخة. يميّز اللون الأصفر الفروق. ينتهي كل نص بمحرف سطر جديد (LF).</p></div>
+<div class="lab" id="demo">
+<div class="switch" id="sample-controls"><button data-stage="drift" aria-pressed="true">اختلاف</button><button data-stage="match" aria-pressed="false">تطابق</button><button data-stage="more" aria-pressed="false">ملفات إضافية</button></div>
+<div class="experiment" id="fixture-comparison">
+<div class="folders"><h3 id="demo-title">مجلدا الإصدار</h3>
+<p id="explain" data-drift="في مثال الاختلاف المرفق، تغيّر محتوى widget.txt من v1 إلى v2 وبقي حجمه 10 بايت." data-match="في مثال التطابق المرفق، يتطابق محتوى widget.txt في المجلدين بايتًا ببايت." data-more="جرّب هذه الملفات التدريبية. صحّح النسخة مسارًا تلو الآخر وراقب تغيّر رمز الخروج."></p>
+<div class="tree" dir="ltr"><div class="columns"><code id="folderA">a/</code><code id="folderB">drift/</code></div><div id="paths"></div></div>
+<p class="key">يظهر الحجم بالبايت والأذونات بالنظام الثماني وأول ثمانية رموز من البصمة.</p></div>
+<div class="terminal"><div class="term-head"><span>مخرجات الطرفية</span><code id="exit" dir="ltr"></code></div><pre dir="ltr" id="report"></pre><span id="notice" class="sr" role="status"></span></div>
+</div></div></div></section>
+<section class="block setup" id="install"><div class="inner">
+<div class="intro"><h2>التثبيت</h2><p>تعمل الأداة على لينكس مع بايثون 3.11 وتكتفي بمكتبته القياسية. وتحتاج إلى معرّفات نقاط التركيب في لينكس حتى عند تثبيتها كمهارة لمساعد برمجي.</p></div>
+<div class="step"><h3>ثبّت المهارة</h3><div><div class="command"><code dir="ltr">npx skills add QidarSarhan/mirroredrelease</code><button aria-live="polite">نسخ</button></div></div></div>
+<div class="step"><h3>جرّب المثال المرفق</h3><div><p>شغّل الحالتين من جذر المستودع. رمز الخروج 0 عند التطابق و3 عند اختلاف المحتوى.</p><div class="command"><code dir="ltr">python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage match</code><button aria-live="polite">نسخ</button></div><div class="command"><code dir="ltr">python3 -I skills/mirroredrelease/scripts/mirroredrelease.py demo --stage drift</code><button aria-live="polite">نسخ</button></div></div></div>
+<div class="step"><h3>أنشئ حزمة المهارة</h3><div><p>لإنشاء حزمة المهارة بنفسك، نفّذ هذا الأمر من جذر المستودع على لينكس.</p><div class="command"><code dir="ltr">python3 -I tools/build.py --dist</code><button aria-live="polite">نسخ</button></div></div></div>
+<div class="step" id="verify"><h3>افحص إصدارك</h3><div><p>من مجلد المهارة، استبدل ROOT بمجلد العمل وA وB بمسارين نسبيين لمجلدين منفصلين داخله. للمقارنة مع قائمة ملفات، ضع ملف القائمة خارج A واستبدل FILE بمساره النسبي.</p><div class="command"><code dir="ltr">python3 -I scripts/mirroredrelease.py verify --root=ROOT --mirror-a=A --mirror-b=B --output json</code><button aria-live="polite">نسخ</button></div><div class="command"><code dir="ltr">python3 -I scripts/mirroredrelease.py verify --root=ROOT --mirror-a=A --manifest=FILE --output json</code><button aria-live="polite">نسخ</button></div></div></div>
+</div></section>
+<section class="block paper scope" id="blue-ocean"><div class="inner">
+<h2 id="bo-mirroredrelease-heading">ما الذي تكشفه المقارنة؟</h2>
+<div id="bo-mirroredrelease-canvas"><div class="finding"><code dir="ltr">MISSING_A / MISSING_B</code><p>المسار الموجود في B وحده زائد، والموجود في A وحده مفقود من النسخة.</p></div><div class="finding"><code dir="ltr">SIZE_MISMATCH</code><p>يختلف عدد البايتات. قد تغيّر إضافة سطر جديد الحجم والبصمة معًا.</p></div><div class="finding"><code dir="ltr">CONTENT_MISMATCH</code><p>تختلف بصمتا SHA-256 حتى لو تطابق الاسمان والحجمان.</p></div><div class="finding"><code dir="ltr">MODE_MISMATCH</code><p>تختلف أذونات POSIX. قد يفقد الملف إذن التنفيذ ويبقى محتواه كما هو.</p></div></div>
+</div></section>
+<section class="block limits" id="limits"><div class="inner intro"><h2>ماذا يعني التطابق؟</h2>
+<div><p>أنت تختار المرجع. يؤكد التطابق موافقة النسخة للمجلد أو لقائمة الملفات التي اخترتها. ولا يثبت هوية الناشر أو صحة التوقيع أو محتوى الخادم الآن.</p>
+<p>استخدم لقطات محلية ثابتة على نقطة تركيب واحدة في لينكس. قد تتغيّر الملفات أثناء الفحص. ترفض الأداة الروابط الرمزية والملفات ذات الروابط الصلبة المتعددة والملفات الخاصة. الحد لكل مجلد 10 آلاف ملف و64 غيبيبايت.</p></div></div></section>
 </main>
-
-<footer class="site-footer"><p>نقاط فحص بأدلة قابلة للتحقق في الأعمال الهندسية بمساعدة الذكاء الاصطناعي</p><p>ترخيص Apache-2.0 · الإصدار v0.1.0</p><div class="links"><a rel="noopener" href="https://github.com/QidarSarhan/mirroredrelease">الكود المصدري</a><a rel="noopener" href="https://github.com/QidarSarhan/mirroredrelease/blob/main/LICENSE">اقرأ الرخصة</a><a href="../index.html" lang="en">English</a><a href="../offline-ar.html" download>نزّل الشرح للعمل دون اتصال</a></div><small>جزء من OmniMesh</small></footer>
-
-
-<script>(function sceneClient() {
-  const stage = document.querySelector('.stage');
-  const replay = document.querySelector('.hero-replay');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const settle = () => stage.classList.remove('playing');
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry])=>{ if (!entry.isIntersecting) settle(); }).observe(stage);
-  }
-  replay.hidden = false;
-  replay.addEventListener('click',()=>{
-    settle();
-    if (reduced.matches || document.hidden) return;
-    void stage.offsetWidth;
-    stage.classList.add('playing');
-  });
-  document.addEventListener('visibilitychange',()=>{ if (document.hidden) settle(); });
-  reduced.addEventListener('change',settle);
-})();(function launchClient() {
-  document.querySelectorAll('[data-launch-url]').forEach(link=>{
-    const url = link.dataset.launchUrl;
-    if (!url.includes('OWNER-'+'PLACEHOLDER')) {
-      link.href = url;
-      link.hidden = false;
-    }
-  });
-  const install = document.getElementById('launch-install');
-  if (install && !install.dataset.command.includes('<'+'owner'+'>')) {
-    install.querySelector('code').textContent = install.dataset.command;
-    install.hidden = false;
-  }
-})();</script></body>
-</html>
+<footer id="community"><div class="inner"><div id="arcade"><div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#fff" d="M2 11h5V6H2zM10 11h5V2h-5zM18 11h6V7h-6z"/><path fill="#e2ff3d" d="M2 15h5v5H2zM10 15h5v5h-5zM18 15h6v4h-6z"/></svg><span dir="ltr">MirroredRelease</span></div><a class="playlink" href="play/index.html">العب فحص الفروق</a></div>
+<div class="links"><a href="https://github.com/QidarSarhan/mirroredrelease">الشيفرة المصدرية</a><a href="https://github.com/QidarSarhan/mirroredrelease/blob/main/LICENSE" dir="ltr">Apache-2.0</a><a download href="../mirroredrelease-offline.zip">نسخة بلا إنترنت</a><a href="../index.html" lang="en" hreflang="en">English</a><span dir="ltr">v0.1.0</span></div></div></footer>
+<script src="../scene.js"></script>
+<script src="../compare.js"></script>
+</body></html>
